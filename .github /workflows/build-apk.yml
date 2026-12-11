@@ -1,16 +1,12 @@
-name: Build Android APK
+name: Build APK
 
 on:
   push:
-    branches: [main]
-    tags: ['v*']
+    branches: [main, master]
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  apk:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,35 +23,27 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Create Android project
+      - name: Create Android project (generates AndroidManifest.xml)
         run: npx cap add android
 
-      - name: Generate app icons from resources/icon.png
-        run: npx capacitor-assets generate --android --iconBackgroundColor "#0b2559" --iconBackgroundColorDark "#0b2559"
-
-      - name: Allow camera (plate scan) and set portrait
+      - name: Add camera permission (plate scan photo)
         run: |
           M=android/app/src/main/AndroidManifest.xml
-          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />#' "$M"
-          grep -n "CAMERA" "$M"
+          grep -q "android.permission.CAMERA" $M || sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />#' $M
+          grep -n "uses-permission" $M
 
-      - name: Sync web files
+      - name: Copy web files into Android
         run: npx cap sync android
 
-      - name: Build APK
+      - name: Build debug APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
 
-      - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Motorlandia-Inventory.apk
-
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          name: Motorlandia-Inventory-apk
-          path: Motorlandia-Inventory.apk
-
-      - name: Publish release (only when you push a tag like v1.0)
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: Motorlandia-Inventory.apk
+          name: Motorlandia-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
