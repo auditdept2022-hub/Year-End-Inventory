@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b2559">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%230b2559%22/%3E%3Cpath d=%22M52 238 L256 128 L460 238 Z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%2216%22 stroke-linejoin=%22round%22/%3E%3Crect x=%2284%22 y=%22246%22 width=%22344%22 height=%22158%22 fill=%22%233f74cf%22/%3E%3Crect x=%22156%22 y=%22284%22 width=%22200%22 height=%22120%22 rx=%226%22 fill=%22%230b2559%22/%3E%3Cg stroke=%22%237fb0ff%22 stroke-width=%2210%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M172 314 H340%22/%3E%3Cpath d=%22M172 344 H340%22/%3E%3Cpath d=%22M172 374 H340%22/%3E%3C/g%3E%3C/svg%3E">
-  <title>Motorlandia Inventory Control (v45)</title>
+  <title>Motorlandia Inventory Control (v49)</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
     :root{font-family:'DM Sans',Arial,sans-serif;color:#1c2940;background:#dde6f1;font-synthesis:none;text-rendering:optimizeLegibility;--blue:#285db8;--muted:#8995a8;--border:#e6ebf2}
@@ -411,7 +411,7 @@ tr.row-ok td{border-bottom:1px solid rgba(255,255,255,.35)}
    ===================================================================== */
 const CONFIG=(function(){
   const base={
-    version:'v45', brand:'MOTORLANDIA',
+    version:'v49', brand:'MOTORLANDIA',
     scriptUrl:'https://script.google.com/macros/s/AKfycbz2IolmcHoTvbaKhg2arx_mnT5_w8x-xtpWeNx3T6zWk9wUm9c2XSwLoDbfWKTK_ifxzw/exec',
     scriptToken:'',                 // must match SECRET_TOKEN in Code.gs
     pageSize:100,                   // rows shown before "show more"
@@ -733,7 +733,7 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
       const PV=REPO?[['branch','Branch'],['model','Model'],['engine','Engine'],['chassis','Frame'],['color','Color'],['encoded','Encoded'],['age','Days']]:[['model','Model'],['engine','Engine'],['chassis','Frame'],['status','Status'],['color','Color'],['encoded','Encoded'],['age','Age']];
       $('upResult').innerHTML=`<p><b>${escapeHtml(UP.file)}</b> • read ${where}</p><table class="up-sample"><tr>${PV.map(p=>`<th>${p[1]}</th>`).join('')}</tr>${UP.rows.slice(0,3).map(r=>`<tr>${PV.map(p=>p[0]).map(k=>`<td>${escapeHtml(g(r,k)||'—')}</td>`).join('')}</tr>`).join('')}</table><div class="rep-kpi"><div><small>Units to add</small><b>${UP.rows.length}</b></div><div><small>Duplicate in file</small><b>${dupe}</b></div><div><small>Also in other tabs</small><b>${inSheet}</b></div><div><small>New tab starts</small><b>Unchecked</b></div></div><small>Check that the first rows above look right before creating the tab.</small>`;updUpBtn()}
     function loadScript(u){return new Promise((ok,no)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=()=>no(new Error('load'));document.head.appendChild(x)})}
-    async function ensureXlsx(){if(window.XLSX)return;try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js')}catch(e){await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js')}}
+    async function ensureXlsx(){if(window.XLSX)return;try{await loadScript('xlsx.full.min.js')}catch(e0){try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js')}catch(e){await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js')}}}
     async function fileToRows(f){if(/\.(xls|xlsx|xlsm)$/i.test(f.name)){await ensureXlsx();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];return XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:'',blankrows:false}).map(r=>r.map(x=>String(x??'').replace(/\s+/g,' ').trim()))}return parseCsv((await f.text()).replace(/^\ufeff/,''))}
     $('upFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;UP.file=f.name;$('upDropTitle').textContent='Reading '+f.name+'…';try{UP.raw=await fileToRows(f)}catch(err){UP.raw=null;UP.rows=[];$('upDrop').classList.remove('has-file');$('upDropTitle').textContent='Tap here to choose a file';$('upResult').innerHTML='<p style="color:#c8433b"><b>Could not read this file.</b> '+(/\.(xls|xlsx|xlsm)$/i.test(f.name)?'The Excel reader needs an internet connection. Connect, or save the file as CSV and try again.':'Save it as CSV and try again.')+'</p>';updUpBtn();return}readUpload()};$('upLayout').onchange=readUpload;
     $('upCreate').onclick=async()=>{const name=$('upName').value.trim(),btn=$('upCreate');btn.disabled=true;const t0=Date.now(),tick=setInterval(()=>{btn.textContent=`Creating tab… ${Math.round((Date.now()-t0)/1000)}s`},500);btn.textContent='Uploading '+UP.rows.length+' units…';try{const payload={action:'createTab',token:SCRIPT_TOKEN,kind:(UP.kind==='bnchina'?'bn':UP.kind),name,headers:UP.headers,rows:UP.rows,layout:UP.layout||'auto',template:$('upTpl').value};const data=SERVER_MODE?await gs('apiCreateTab',payload):await readJson(await fetch(getScriptUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:AbortSignal.timeout(120000)}));if(!data.ok)throw new Error(data.error||'Could not create the tab');hideModal('uploadModal');
@@ -1146,6 +1146,140 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
       $('menuPanel').addEventListener('click',e=>{const b=e.target.closest('[data-act="brandup"]');if(!b)return;e.stopPropagation();closeDrawer();openUpload('brand')},true);
     })();
 
+    /* ---------- v46: REPO HPP file layout + "Add data" to an existing tab ---------- */
+    (function(){
+      const LAST={A:null,hpp:false,autoHpp:false};
+      const HPP_TXT='REPO HPP: B company · C model · D engine · E frame · F status · G color · I encoded · J age';
+      const modal=$('uploadModal'),h3=modal.querySelector('h3'),pTxt=modal.querySelector('.modal-heading p'),eyebrow=modal.querySelector('.eyebrow');
+      const nameLbl=$('upName').closest('label'),tplLbl=$('upTpl').closest('label'),row=nameLbl.parentNode;
+
+      /* layout option for the REPO HPP file */
+      const opt=document.createElement('option');opt.value='hpp';opt.textContent=HPP_TXT;$('upLayout').appendChild(opt);
+
+      /* mode: new tab or add to an existing tab */
+      const modeWrap=document.createElement('div');modeWrap.className='up-row';
+      modeWrap.innerHTML='<label>What do you want to do?<select id="upMode" class="settings-input"><option value="new">New data: create a new tab</option><option value="add">Add data: add units to an existing tab</option></select></label>';
+      row.parentNode.insertBefore(modeWrap,row);
+      const addWrap=document.createElement('div');addWrap.className='up-row hidden';
+      addWrap.innerHTML='<label>Add to tab<select id="upAddTab" class="settings-input"></select></label><label style="align-self:end;font-weight:400;color:#8995a8;font-size:13px;line-height:1.5">New units go to the bottom of the tab and start unchecked. Units already in the tab (same engine or chassis) are skipped.</label>';
+      row.parentNode.insertBefore(addWrap,row.nextSibling);
+      const modeSel=$('upMode');
+      const addMode=()=>modeSel.value==='add'&&UP.kind!=='brand';
+
+      const targetName=()=>addMode()?($('upAddTab').value||''):(UP.kind==='brand'?($('upBrandTab')?$('upBrandTab').value:''):$('upName').value);
+      function addTabs(){const g=UPG[UP.kind];let t=allMetas().filter(m=>groupOf(m.name)===g&&!m.unreadable);if(UP.kind==='bnchina')t=t.filter(m=>/china/i.test(m.name));else if(UP.kind==='bn')t=t.filter(m=>!/china/i.test(m.name));return t.sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0)||(a.order||0)-(b.order||0))}
+      function fillAddTabs(){const list=addTabs(),keep=$('upAddTab').value,want=list.some(m=>m.name===keep)?keep:(list.some(m=>m.name===tabFilter)?tabFilter:(list[0]&&list[0].name)||'');$('upAddTab').innerHTML=list.map(m=>`<option value="${escapeHtml(m.name)}"${m.name===want?' selected':''}>${escapeHtml(m.name)}</option>`).join('')}
+      function applyMode(){
+        const brand=UP.kind==='brand',on=addMode();
+        modeWrap.classList.toggle('hidden',brand);
+        addWrap.classList.toggle('hidden',!on);
+        if(!brand){nameLbl.classList.toggle('hidden',on);tplLbl.classList.toggle('hidden',on);
+          $('upCreate').textContent=on?'Add data to Google Sheet':'Create tab in Google Sheet';
+          eyebrow.textContent=on?'ADD DATA':'UPLOAD';
+          h3.textContent=on?'Add data to an existing tab':'Upload new year data';
+          pTxt.textContent=on?'Adds the units of your Excel or CSV file at the bottom of the tab you choose. Nothing is deleted. The added units start unchecked.':'Creates a new tab in your Google Sheet from an Excel or CSV file. The new tab starts unchecked.';}
+        if(on)fillAddTabs();
+        updUpBtn();if(UP.raw)readUpload();
+      }
+      modeSel.onchange=applyMode;
+      $('upAddTab').onchange=()=>{updUpBtn();if(UP.raw)readUpload()};
+
+      const _ou=openUpload;
+      openUpload=function(){_ou.apply(this,arguments);modeSel.value='new';LAST.autoHpp=false;applyMode()};
+      const _kc=$('upKind').onchange;
+      $('upKind').onchange=function(){_kc.apply(this,arguments);applyMode()};
+
+      /* REPO HPP: fixed columns B company, C model, D engine, E frame, F status, G color, I encoded, J age */
+      function hppParse(rows){
+        const at=(r,i)=>String(r[i]==null?'':r[i]).trim();
+        const HEAD=/^(engine|chassis|chasis|frame|model|status|colou?r|encoded|age|no\.?|branch|company)\b/i;
+        const isFoot=r=>r.some(x=>/^(grand total|prepared by)\b/i.test(String(x||'').trim()));
+        const isHead=r=>HEAD.test(at(r,3))||HEAD.test(at(r,4))||[/^model/i.test(at(r,2)),/^status/i.test(at(r,5)),/^colou?r/i.test(at(r,6)),/^encoded/i.test(at(r,8)),/^(age|days)/i.test(at(r,9))].filter(Boolean).length>=2;
+        const data=rows.filter(r=>(at(r,3)||at(r,4))&&!isHead(r)&&!isFoot(r));
+        if(!data.length)return null;
+        return {layout:'auto',hpp:true,
+          headers:['COMPANY','MODEL','ENGINE NUMBER','CHASSIS','STATUS','COLOR','ENCODED DATE AND TIME','AGE (IN DAYS)'],
+          rows:data.map(r=>[at(r,1),at(r,2),at(r,3),at(r,4),at(r,5),at(r,6),at(r,8),at(r,9)]),
+          map:{branch:0,model:1,engine:2,chassis:3,status:4,color:5,encoded:6,age:7}};
+      }
+      const _an=analyzeUpload;
+      analyzeUpload=function(rows,mode,kind){
+        const byName=mode==='auto'&&(/hpp/i.test(UP.file||'')||/hpp/i.test(targetName()));
+        let A=null;
+        if(mode==='hpp'||byName){A=hppParse(rows);if(A&&byName&&$('upLayout').value==='auto'){LAST.autoHpp=true}}
+        if(!A)A=_an.apply(this,arguments);
+        LAST.A=A;LAST.hpp=!!(A&&A.hpp);
+        return A;
+      };
+
+      /* picking a new file: forget an automatic HPP choice of the previous file */
+      const _fc=$('upFile').onchange;
+      $('upFile').onchange=function(e){if(LAST.autoHpp){$('upLayout').value='auto';LAST.autoHpp=false}return _fc.call(this,e)};
+
+      const key=v=>String(v==null?'':v).toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^0+/,'');
+      function dupCount(){
+        const tab=$('upAddTab').value,m=(LAST.A&&LAST.A.map)||{},E=new Set(),C=new Set();
+        units.filter(u=>u.sheet===tab).forEach(u=>{const e=key(u.engine),c=key(u.chassis);if(e)E.add(e);if(c)C.add(c)});
+        let d=0;UP.rows.forEach(r=>{const e=key(r[m.engine]),c=key(r[m.chassis]);if((e&&E.has(e))||(c&&C.has(c)))d++});
+        return d;
+      }
+      const _rd=readUpload;
+      readUpload=function(){
+        _rd.apply(this,arguments);
+        if(!UP.rows.length)return;
+        let extra='';
+        if(LAST.hpp){if(LAST.autoHpp)$('upLayout').value='hpp';extra+=`<p style="color:#285db8;margin:6px 0 0"><b>${HPP_TXT}</b></p>`}
+        if(addMode()){
+          const t=$('upAddTab').value,d=dupCount(),n=UP.rows.length-d;
+          $('upResult').innerHTML=$('upResult').innerHTML.replace('Units to add','In file').replace('New tab starts','Added units start')
+            +`<p style="margin:6px 0 0"><b>${Math.max(0,n)}</b> new unit${n===1?'':'s'} will be added to <b>${escapeHtml(t)}</b>${d?`; <b>${d}</b> already in the tab will be skipped`:''}.</p>`;
+        }
+        $('upResult').innerHTML+=extra;
+      };
+      $('upLayout').onchange=readUpload;
+
+      const _uub=updUpBtn;
+      updUpBtn=function(){
+        if(!addMode())return _uub.apply(this,arguments);
+        const t=$('upAddTab').value;let note='';
+        if(!t)note='No tab found for this type.';
+        else if(!getScriptUrl()&&!SERVER_MODE)note='Connect Google Sheets first (Connection settings).';
+        $('upNameNote').textContent='';$('upCreate').disabled=!(UP.rows.length&&!note);
+        $('upHint').textContent=!UP.rows.length?'Choose a file first.':(note||'Ready. The units will be added to '+t+'.');
+      };
+
+      function normForAppend(){
+        const A=LAST.A,m=A.map,H=UP.headers,repo=/repo/i.test($('upAddTab').value);
+        let co=-1;
+        if(m.branch!==undefined)co=m.branch;
+        else if(A.layout==='fixed')co=repo?2:1;
+        else co=H.findIndex(h=>repo?/^(branch|company)/i.test(h):/^(brand|make|company)/i.test(h));
+        const g=(r,i)=>(i>=0&&i!==undefined)?String(r[i]==null?'':r[i]).trim():'';
+        return {headers:['COMPANY','MODEL','ENGINE NUMBER','CHASSIS','STATUS','COLOR','ENCODED DATE AND TIME','AGE (IN DAYS)'],
+          rows:UP.rows.map(r=>[g(r,co),g(r,m.model),g(r,m.engine),g(r,m.chassis),g(r,m.status),g(r,m.color),g(r,m.encoded),g(r,m.age)])};
+      }
+      const _uc=$('upCreate').onclick;
+      $('upCreate').onclick=async function(){
+        if(!addMode())return _uc.apply(this,arguments);
+        const name=$('upAddTab').value,btn=$('upCreate');
+        if(!name||!UP.rows.length||!LAST.A)return;
+        const d=dupCount(),n=UP.rows.length-d;
+        if(!confirm(`Add ${Math.max(0,n)} new unit${n===1?'':'s'} from "${UP.file}" to "${name}"?${d?`\n\n${d} unit${d===1?'':'s'} already in the tab will be skipped.`:''}\n\nNothing in the tab is deleted.`))return;
+        btn.disabled=true;const t0=Date.now(),tick=setInterval(()=>{btn.textContent=`Adding… ${Math.round((Date.now()-t0)/1000)}s`},500);btn.textContent='Uploading '+UP.rows.length+' units…';
+        try{
+          const N=normForAppend(),payload={action:'appendTab',token:SCRIPT_TOKEN,name,headers:N.headers,rows:N.rows};
+          const data=SERVER_MODE?await gs('apiAppendTab',payload):await readJson(await fetch(getScriptUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:AbortSignal.timeout(120000)}));
+          if(!data.ok)throw new Error(data.error||'Could not add the data');
+          hideModal('uploadModal');
+          if(data.units&&data.sheet){const norm=u=>({...u,remarks:u.remarks||'',checker:u.checker||'',inspection:u.inspection||''});units=units.filter(u=>u.sheet!==data.name).concat(data.units.map(norm));sheetsMeta=sheetsMeta.filter(m=>m.name!==data.name).concat([data.sheet]);syncYears();lastSync=Date.now();try{localStorage.setItem('motorlandia_units_cache',JSON.stringify(units))}catch(e){}setTimeout(()=>loadFromSheet(true),2500)}
+          else await loadFromSheet(false);
+          tabFilter=data.name;renderAll();
+          showToast(data.added?`Added ${data.added} unit${data.added===1?'':'s'} to "${data.name}"${data.duplicates?` (${data.duplicates} already there, skipped)`:''}.`:`Nothing added: all ${data.duplicates||UP.rows.length} units already exist in "${data.name}".`);
+        }catch(err){showToast('Could not add the data: '+explainError(err))}
+        finally{clearInterval(tick);btn.textContent='Add data to Google Sheet';updUpBtn()}
+      };
+    })();
+
     /* ---------- v45: instant saves in the background, retry queue, failure alerts, several checkers at once ---------- */
     var SQ_KEY='motorlandia_saveq_v2',saveQ=[],qBusy=false,qTimer=null,deltaOK=true,lastOk=0;
     const Q_BACKOFF=[2,4,8,15,30,60],Q_MAX=6;
@@ -1322,6 +1456,196 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&saveQ.length)pumpQ()});
     if(saveQ.length&&getScriptUrl()){setTimeout(()=>{applyPending();renderAll();pumpQ()},800)}
     updQStatus();
+
+    /* ---------- v47: DELETE wrong data (a whole tab, or selected units) ---------- */
+    (function(){
+      const css=document.createElement('style');
+      css.textContent='.danger-button{background:#d8382f;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer}.danger-button[disabled]{opacity:.45;cursor:default}#delList{max-height:36vh;overflow:auto;border:1px solid #cfd9e8;border-radius:12px;background:#fff;margin:8px 0}.del-row{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid #eef2f8;font-size:13px;font-weight:600;color:#1c2940}.del-row:last-child{border:0}.del-row small{color:#8995a8;font-weight:600;display:block}.del-row.lock{opacity:.5}.del-row input{width:18px;height:18px;flex:none}.del-warn{background:#fff1f0;border:1px solid #f4c7c3;color:#a12a22;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;margin:8px 0}.del-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:#5d6b7a}.del-bar button{border:1px solid #cfd9e8;background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}';
+      document.head.appendChild(css);
+      const host=document.createElement('div');
+      host.innerHTML=`<div id="delModal" class="modal-backdrop hidden"><section class="modal au-modal" role="dialog" aria-modal="true"><div class="modal-heading"><div><div class="eyebrow" style="color:#d8382f">DELETE</div><h3>Delete wrong data</h3><p>Remove data that was uploaded or added by mistake.</p></div><button class="icon-button" data-close="delModal">✕</button></div>
+      <div class="au-grid"><label class="wide">What do you want to delete?<select id="delMode"><option value="units">Some units of a tab</option><option value="tab">A whole tab</option></select></label><label class="wide">Tab<select id="delTab"></select></label></div>
+      <div id="delUnitsBox"><div class="au-grid"><label class="wide">Search engine / chassis / model<input id="delSearch" autocomplete="off" placeholder="type to filter"></label></div>
+        <div class="del-bar"><button type="button" id="delAll">Select all in list</button><button type="button" id="delNone">Clear</button><span id="delCount"></span></div>
+        <div id="delList"></div></div>
+      <div id="delTabBox" class="hidden"><div class="del-warn" id="delTabWarn"></div><div class="au-grid"><label class="wide">Type the tab name to confirm<input id="delConfirm" autocomplete="off"></label></div></div>
+      <div class="modal-actions"><button class="outline-button" data-close="delModal">Cancel</button><button class="danger-button" id="delGo" disabled>Delete</button></div></section></div>`;
+      document.body.appendChild(host.firstElementChild);
+
+      const sel=new Set();let shown=[];
+      const mode=()=>$('delMode').value;
+      const tabUnits=()=>units.filter(u=>u.sheet===$('delTab').value);
+      function fillTabs(){
+        const list=allMetas().filter(m=>!m.unreadable).slice().sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0)||(a.order||0)-(b.order||0));
+        const keep=$('delTab').value||tabFilter;
+        $('delTab').innerHTML=list.map(m=>`<option${m.name===keep?' selected':''}>${escapeHtml(m.name)}</option>`).join('');
+      }
+      function renderList(){
+        const q=$('delSearch').value.trim().toUpperCase(),qk=q.replace(/[^A-Z0-9]/g,'');
+        let list=tabUnits().filter(u=>!q||[u.engine,u.chassis,u.model].some(x=>String(x||'').toUpperCase().includes(q))||(qk&&String(u.engine+u.chassis).toUpperCase().replace(/[^A-Z0-9]/g,'').includes(qk)));
+        list.sort((a,b)=>b.row-a.row);
+        shown=list;
+        const MAX=300;
+        $('delList').innerHTML=list.slice(0,MAX).map(u=>`<label class="del-row${u.checked?' lock':''}"><input type="checkbox" data-id="${escapeHtml(u.id)}"${sel.has(u.id)?' checked':''}${u.checked?' disabled':''}><span>${escapeHtml(u.model||'-')}<small>E: ${escapeHtml(u.engine||'-')} · C: ${escapeHtml(u.chassis||'-')} · row ${u.row}${u.checked?' · already checked (protected)':''}</small></span></label>`).join('')||'<div class="del-row">No units found.</div>';
+        if(list.length>MAX)$('delList').insertAdjacentHTML('beforeend',`<div class="del-row">…and ${list.length-MAX} more. Use the search box, or "Select all in list".</div>`);
+        updGo();
+      }
+      function updGo(){
+        const b=$('delGo');
+        if(mode()==='units'){
+          const n=sel.size;$('delCount').textContent=`${n} selected · ${shown.length} in list`;
+          b.textContent=n?`Delete ${n} unit${n===1?'':'s'}`:'Delete';b.disabled=!n;
+        }else{
+          const name=$('delTab').value;
+          b.textContent='Delete tab';b.disabled=!name||$('delConfirm').value.trim()!==name;
+        }
+      }
+      function applyMode(){
+        const t=mode()==='tab';
+        $('delUnitsBox').classList.toggle('hidden',t);$('delTabBox').classList.toggle('hidden',!t);
+        if(t){const name=$('delTab').value,n=tabUnits().length,c=tabUnits().filter(u=>u.checked).length;
+          $('delTabWarn').innerHTML=`The whole tab <b>${escapeHtml(name)}</b> (${n} units${c?`, <b>${c} already checked</b>`:''}) will be removed from the dashboard. In Google Sheets it is only <b>hidden and renamed</b> ("DELETED … ${escapeHtml(name)}"), so it can still be restored from the sheet.`;
+          $('delConfirm').value=''}
+        else renderList();
+        updGo();
+      }
+      function open(){
+        if(!SERVER_MODE&&!getScriptUrl()){showToast('Not connected to Google Sheets yet.');return}
+        if(!allMetas().length){showToast('There is nothing to delete.');return}
+        sel.clear();$('delMode').value='units';$('delSearch').value='';fillTabs();$('delGo').disabled=true;applyMode();showModal('delModal');
+      }
+      $('delMode').onchange=()=>{sel.clear();applyMode()};
+      $('delTab').onchange=()=>{sel.clear();applyMode()};
+      $('delSearch').oninput=renderList;
+      $('delConfirm').oninput=updGo;
+      $('delList').onchange=e=>{const c=e.target.closest('input[data-id]');if(!c)return;c.checked?sel.add(c.dataset.id):sel.delete(c.dataset.id);updGo()};
+      $('delAll').onclick=()=>{shown.filter(u=>!u.checked).forEach(u=>sel.add(u.id));renderList()};
+      $('delNone').onclick=()=>{sel.clear();renderList()};
+
+      async function call(fn,action,payload){
+        const p={action,token:SCRIPT_TOKEN,...payload};
+        return SERVER_MODE?await gs(fn,p):await readJson(await fetch(getScriptUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),signal:AbortSignal.timeout(120000)}));
+      }
+      $('delGo').onclick=async()=>{
+        const btn=$('delGo'),name=$('delTab').value;
+        try{
+          if(mode()==='units'){
+            const items=units.filter(u=>sel.has(u.id)&&u.sheet===name).map(u=>({row:u.row,engine:u.engine,chassis:u.chassis}));
+            if(!items.length)return;
+            if(!confirm(`Delete ${items.length} unit(s) from "${name}"? This removes their rows from the Google Sheet (a copy is kept in the hidden tab "DELETED UNITS LOG").`))return;
+            btn.disabled=true;btn.textContent='Deleting…';
+            const data=await call('apiDeleteUnits','deleteUnits',{name,items});
+            if(!data.ok)throw new Error(data.error||'Could not delete');
+            hideModal('delModal');sel.clear();
+            showToast(`Deleted ${data.deleted} unit${data.deleted===1?'':'s'} from ${name}.${data.protectedChecked?` ${data.protectedChecked} already-checked unit(s) were kept.`:''}${data.notFound?` ${data.notFound} not found.`:''}`);
+          }else{
+            btn.disabled=true;btn.textContent='Deleting…';
+            const data=await call('apiDeleteTab','deleteTab',{name});
+            if(!data.ok)throw new Error(data.error||'Could not delete the tab');
+            units=units.filter(u=>u.sheet!==name);sheetsMeta=sheetsMeta.filter(m=>m.name!==name);
+            if(tabFilter===name)tabFilter='';
+            try{localStorage.setItem('motorlandia_units_cache',JSON.stringify(units))}catch(e){}
+            hideModal('delModal');syncYears();renderAll();
+            showToast(`Tab "${name}" deleted (kept hidden in the sheet as "${data.hiddenAs}").`);
+          }
+          await loadFromSheet(true);
+        }catch(err){showToast('Could not delete: '+explainError(err));updGo()}
+      };
+
+      /* burger menu entry */
+      const _rd2=renderDrawer;
+      renderDrawer=function(){
+        _rd2.apply(this,arguments);
+        const r=$('menuPanel').querySelector('[data-act="refresh"]');if(!r||$('menuPanel').querySelector('[data-act="deldata"]'))return;
+        r.insertAdjacentHTML('beforebegin','<button class="dr-it" data-act="deldata"><span class="dr-ic" style="color:#d8382f;background:#fdeceb">🗑</span><span>Delete wrong data</span></button>');
+      };
+      $('menuPanel').addEventListener('click',e=>{const b=e.target.closest('[data-act="deldata"]');if(!b)return;e.stopPropagation();closeDrawer();open()},true);
+    })();
+
+    /* ---------- v48: report -> ONE Excel file with a sheet for every tab (REPO, BN, HPP, brands, others) ---------- */
+    (function(){
+      const btn=document.createElement('button');btn.className='primary-button';btn.id='repXlsx';btn.textContent='⬇ Download Excel (all tabs)';
+      $('repPrint').insertAdjacentElement('beforebegin',btn);
+      const GROUPS=['Repo Units','Brand New','Motor Brands','Others'];
+      const resOf=u=>u.checked?(isIssue(u)?'INCOMPLETE':'COMPLETE'):'UNCHECKED';
+      const remH=u=>(u.remarksHist||[]).map(x=>(x.y?'['+x.y+'] ':'')+x.t).join(' | ');
+      const S=v=>v==null?'':String(v);
+
+      function unitHead(y,p1,p2){return ['NO','TAB','YEAR','INVENTORY','BRAND / COMPANY','MODEL','ENGINE NUMBER','CHASSIS / FRAME','BRANCH','STATUS','COLOR',
+        'LOCATION'+(y?' '+y:''),'LOCATION'+(p1?' '+p1:' (previous)'),'LOCATION'+(p2?' '+p2:' (2 years back)'),
+        'AUDITOR'+(y?' '+y:''),'AUDITOR'+(p1?' '+p1:' (previous)'),'AUDITOR'+(p2?' '+p2:' (2 years back)'),
+        'RESULT','REMARKS'+(y?' '+y:''),'EARLIER REMARKS','DUPLICATE OF TAB']}
+      function unitRow(u,i){return [i+1,u.sheet,u.year,u.inventory,u.brand,u.model,u.engine,u.chassis,u.branch,u.status,u.color,
+        u.locationNow,u.locationPrev,u.locationPrev2,u.checker,u.checkerPrev,u.checkerPrev2,resOf(u),u.remarks,remH(u),u.dupOf].map(S)}
+      function sheetFrom(aoa,opts){
+        const ws=XLSX.utils.aoa_to_sheet(aoa);
+        const n=Math.max(...aoa.map(r=>r.length),1);
+        ws['!cols']=Array.from({length:n},(_,c)=>({wch:Math.min(42,Math.max(8,...aoa.slice(0,300).map(r=>S(r[c]).length+2)))}));
+        if(opts&&opts.filter&&aoa.length>1)ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:aoa.length-1,c:n-1}})};
+        return ws;
+      }
+      function unitSheet(list,generic){
+        const f=list[0]||{};
+        const head=generic?unitHead('','',''):unitHead(f.year,f.prevYear,f.prevYear2);
+        return sheetFrom([head].concat(list.map(unitRow)),{filter:true});
+      }
+      const used=new Set();
+      function sheetName(n){
+        let base=S(n).replace(/[\\\/?*\[\]:]/g,'').trim().slice(0,31)||'Sheet';let name=base,k=2;
+        while(used.has(name.toLowerCase())){const suf=' ('+k++ +')';name=base.slice(0,31-suf.length)+suf}
+        used.add(name.toLowerCase());return name;
+      }
+      function summary(all,metas){
+        const chk=all.filter(u=>u.checked),bad=all.filter(isIssue),A=[];
+        const sec=t=>{A.push([]);A.push([t])};
+        A.push(['MOTORLANDIA INVENTORY REPORT']);
+        A.push(['Generated',new Date().toLocaleString(),'By',activeChecker?activeChecker.name:'']);
+        sec('OVERALL - YEAR '+(all[0]?all[0].year:'')+' (all tabs)');
+        A.push(['Units','Checked','% checked','Unchecked','Incomplete']);
+        A.push([all.length,chk.length,pct(chk.length,all.length),all.length-chk.length,bad.length]);
+        sec('BY TAB');
+        A.push(['Group','Tab','Year','Units','Checked','% checked','Unchecked','Incomplete','Duplicates of other tabs','Status']);
+        metas.forEach(m=>{const p=all.filter(u=>u.sheet===m.name),c=p.filter(u=>u.checked).length;
+          A.push([groupOf(m.name),m.name,S(m.year),m.unreadable?'':p.length,m.unreadable?'':c,m.unreadable?'':pct(c,p.length),m.unreadable?'':p.length-c,m.unreadable?'':p.filter(isIssue).length,m.unreadable?'':p.filter(u=>u.dup).length,m.unreadable?'NOT READ - header not found':'OK'])});
+        sec('BY GROUP');
+        A.push(['Group','Units','Checked','% checked','Incomplete']);
+        GROUPS.forEach(g=>{const p=all.filter(u=>groupOf(u.sheet)===g);if(p.length)A.push([g,p.length,p.filter(u=>u.checked).length,pct(p.filter(u=>u.checked).length,p.length),p.filter(isIssue).length])});
+        sec('BY CHECKER');
+        A.push(['Checker','Checked','Incomplete']);
+        checkers.forEach(c=>A.push([c.name,chk.filter(u=>u.checker===c.name).length,bad.filter(u=>u.checker===c.name).length]));
+        sec('BY BRAND');
+        A.push(['Brand','Units','Checked','% checked']);
+        Object.entries(all.reduce((o,u)=>{const k=u.brand||'(none)';(o[k]=o[k]||[0,0]);o[k][0]++;if(u.checked)o[k][1]++;return o},{})).sort((a,b)=>b[1][0]-a[1][0]).forEach(([k,v])=>A.push([k,v[0],v[1],pct(v[1],v[0])]));
+        sec('BY LOCATION (current, else last known)');
+        A.push(['Location','Units','Checked']);
+        const byLoc={};all.forEach(u=>{const k=u.location||'(no location)';(byLoc[k]=byLoc[k]||[0,0]);byLoc[k][0]++;if(u.checked)byLoc[k][1]++});
+        Object.entries(byLoc).sort((a,b)=>b[1][0]-a[1][0]).forEach(([k,v])=>A.push([k,v[0],v[1]]));
+        const ws=sheetFrom(A);ws['!cols']=[{wch:26},{wch:30},{wch:12},{wch:12},{wch:12},{wch:12},{wch:12},{wch:12},{wch:22},{wch:28}];return ws;
+      }
+      btn.onclick=async()=>{
+        const old=btn.textContent;btn.disabled=true;btn.textContent='Preparing Excel…';
+        try{
+          await ensureXlsx();
+          const latest=Math.max(0,...units.map(u=>Number(u.year)||0),...allMetas().map(m=>Number(m.year)||0));
+          const all=units.filter(u=>Number(u.year)===latest);   /* only the latest year (e.g. 2026) */
+          if(!all.length){showToast('There is no data to download yet.');return}
+          used.clear();
+          const metas=allMetas().filter(m=>Number(m.year)===latest).sort((a,b)=>(GROUPS.indexOf(groupOf(a.name))-GROUPS.indexOf(groupOf(b.name)))||((Number(b.year)||0)-(Number(a.year)||0))||((a.order||0)-(b.order||0)));
+          const wb=XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb,summary(all,metas),sheetName('SUMMARY'));
+          const bad=all.filter(isIssue);
+          XLSX.utils.book_append_sheet(wb,unitSheet(bad,true),sheetName('INCOMPLETE'));
+          XLSX.utils.book_append_sheet(wb,unitSheet(all,true),sheetName('ALL UNITS'));
+          metas.forEach(m=>{if(m.unreadable)return;const p=all.filter(u=>u.sheet===m.name);if(!p.length)return;
+            XLSX.utils.book_append_sheet(wb,unitSheet(p,false),sheetName(m.name))});
+          const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+          const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+          a.download='motorlandia_inventory_report_'+latest+'_'+new Date().toISOString().slice(0,10)+'.xlsx';document.body.appendChild(a);a.click();a.remove();
+          showToast(`Excel ${latest} ready: ${wb.SheetNames.length} sheets, ${all.length} units.`);
+        }catch(err){showToast('Could not make the Excel file: '+(err&&err.message||err))}
+        finally{btn.disabled=false;btn.textContent=old}
+      };
+    })();
 </script>
 </body>
 </html>
