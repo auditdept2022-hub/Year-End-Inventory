@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#285db8">
-  <title>Motorlandia Inventory Control (v44)</title>
+  <meta name="theme-color" content="#0b2559">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%230b2559%22/%3E%3Cpath d=%22M52 238 L256 128 L460 238 Z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%2216%22 stroke-linejoin=%22round%22/%3E%3Crect x=%2284%22 y=%22246%22 width=%22344%22 height=%22158%22 fill=%22%233f74cf%22/%3E%3Crect x=%22156%22 y=%22284%22 width=%22200%22 height=%22120%22 rx=%226%22 fill=%22%230b2559%22/%3E%3Cg stroke=%22%237fb0ff%22 stroke-width=%2210%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M172 314 H340%22/%3E%3Cpath d=%22M172 344 H340%22/%3E%3Cpath d=%22M172 374 H340%22/%3E%3C/g%3E%3C/svg%3E">
+  <title>Motorlandia Inventory Control (v45)</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
     :root{font-family:'DM Sans',Arial,sans-serif;color:#1c2940;background:#dde6f1;font-synthesis:none;text-rendering:optimizeLegibility;--blue:#285db8;--muted:#8995a8;--border:#e6ebf2}
@@ -145,7 +146,7 @@
     }
   
     @media(max-width:720px){
-      .topbar{background:#4169E1;border-bottom:0;margin:0 0 10px;padding:14px 14px 16px;border-radius:0}
+      .topbar{background:#0b2559;border-bottom:0;margin:0 0 10px;padding:14px 14px 16px;border-radius:0}
       .topbar h2,.topbar .crumb{color:#fff}
       .topbar .crumb span,.topbar .crumb{color:#dbe5ff}
       .burger{background:transparent;border-color:#ffffff80;color:#fff}
@@ -179,7 +180,7 @@
     th{color:#3c4a60;font-weight:700;font-size:14px}
     td{font-size:15px;color:#0f1a2e}
     small,.sub,.sub-cell,.metric-top span,.metric-card small,.scope-field label,label{color:#3c4a60;font-weight:600;font-size:14px}
-    .topbar{background:#4169E1;color:#fff;border-radius:14px;margin:12px 0 14px;padding:14px 18px;position:relative;display:flex;align-items:center;gap:12px;border-bottom:0}
+    .topbar{background:#0b2559;color:#fff;border-radius:14px;margin:12px 0 14px;padding:14px 18px;position:relative;display:flex;align-items:center;gap:12px;border-bottom:0}
     .topbar h2{color:#fff;font-weight:800}
     .topbar .crumb,.topbar .crumb span{color:#e3ebff;font-weight:600}
     .topbar .year-pill{background:#ffffff26;border-color:#ffffff66;color:#fff}
@@ -251,7 +252,7 @@ body.view-compact .table-wrap{display:none}body:not(.view-compact) .cmp-list{dis
 .up-layout{display:block;font-size:12px;font-weight:700;color:#5d6c85;margin:2px 0 8px}.up-layout select{width:100%;margin-top:5px;font-weight:400}.up-sample{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}.up-sample th,.up-sample td{padding:5px 7px;border-bottom:1px solid #e6ebf2;text-align:left;word-break:break-all}.up-sample th{background:#f1f5fa;color:#5d6c85}.tab-selects{display:none}@media(max-width:720px){#tabStrip,#subTabStrip{display:none!important}.tab-selects{display:flex;gap:6px;padding:8px 10px;align-items:center}.tab-selects select{min-width:0;border:1px solid #cfd9e8;border-radius:10px;background:#fff;color:#1c2940;font:inherit;font-size:14px;font-weight:700;padding:10px 8px}#selGroup{flex:0 0 34%}#selTab{flex:1}#selAdd{flex:none;width:40px;height:40px;border:1px dashed #8ea6cf;border-radius:10px;background:#fff;color:#285db8;display:grid;place-items:center}#selAdd.hidden{display:none}}
 /* ===== Parts Inventory look: navy rounded header, glass pills, soft stat chips ===== */
 body{background:#eef1f8}
-.topbar{background:#16253b;color:#fff;border:0;border-radius:20px;padding:10px 12px;margin:8px 0 10px;box-shadow:0 6px 18px rgba(22,37,59,.25)}
+.topbar{background:#0b2559;color:#fff;border:0;border-radius:20px;padding:10px 12px;margin:8px 0 10px;box-shadow:0 6px 18px rgba(11,37,89,.35)}
 .topbar h2,.topbar .crumb,.topbar .crumb span{color:#fff}.topbar .crumb{opacity:.75}
 .topbar .burger{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:14px}
 .top-actions{position:relative;display:flex;align-items:center;gap:8px}
@@ -340,11 +341,13 @@ tr.row-ok .bike-icon svg{stroke:#fff!important}
 tr.row-ok small,tr.row-ok .sub-cell{color:rgba(255,255,255,.88)!important}
 tr.row-ok .checker-name,tr.row-ok .engine-text,tr.row-ok b{color:#fff!important}
 tr.row-ok td{border-bottom:1px solid rgba(255,255,255,.35)}
+.logo-svg{width:100%;height:100%;display:block}.brand-mark{background:none!important;box-shadow:none!important;overflow:hidden}.tb-logo{flex:none;width:38px;height:38px;border-radius:11px;display:block;overflow:hidden}.login-top{background:#0b2559!important;border-bottom:0!important}.login-top .brand-name{color:#fff!important}.login-top .brand-sub{color:#b9c9ec!important}
+.start-card{background:#fff;border:1px solid #d5dee9;border-radius:18px;padding:26px 20px;margin:14px 0;text-align:center}.start-card .sc-ic{width:54px;height:54px;border-radius:16px;background:#0b2559;color:#fff;font-size:30px;display:grid;place-items:center;margin:0 auto 12px}.start-card h3{margin:0 0 6px;font:800 19px Manrope,Arial,sans-serif;color:#0b2559}.start-card p{margin:0 auto 16px;max-width:460px;color:#6b7a92;font-size:14px;line-height:1.55}.sc-btns{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:0 auto}.sc-btn{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;background:#0b2559;color:#fff;padding:15px 16px;font-size:15px;font-weight:800}.sc-btn span{font-size:22px;line-height:1}.sc-link{margin-top:16px;border:0;background:none;color:#6b7a92;font-size:13px;text-decoration:underline}
 </style>
 </head>
 <body>
   <section id="loginScreen" class="login-shell hidden">
-    <header class="login-top"><div class="brand-mark">🏍</div><div><div class="brand-name">MOTORLANDIA</div><div class="brand-sub">YEAR END INVENTORY</div></div></header>
+    <header class="login-top"><div class="brand-mark"><svg class="logo-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b2559"/><path d="M52 238 L256 128 L460 238 Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><rect x="84" y="246" width="344" height="158" fill="#3f74cf"/><rect x="156" y="284" width="200" height="120" rx="6" fill="#0b2559"/><g stroke="#7fb0ff" stroke-width="10" stroke-linecap="round"><path d="M172 314 H340"/><path d="M172 344 H340"/><path d="M172 374 H340"/></g></svg></div><div><div class="brand-name">MOTORLANDIA</div><div class="brand-sub">YEAR END INVENTORY</div></div></header>
     <main class="login-content"><div class="eyebrow hidden">YEAR-END INVENTORY • 2025</div><h1>Who’s checking today?</h1><p class="login-intro hidden">Select your profile to open your inventory workspace. Your name will be attached to every inspection record.</p><div id="checkerGrid" class="checker-grid"></div></main>
     <footer class="login-footer">Motorlandia • Inventory &amp; Audit Monitoring</footer>
   </section>
@@ -352,9 +355,10 @@ tr.row-ok td{border-bottom:1px solid rgba(255,255,255,.35)}
   <div id="appShell" class="app-shell">
     
     <main class="main-panel"><div id="offlineBanner" class="offline-banner hidden"><span>Not connected</span><button id="retryBtn" type="button">Retry</button></div>
-      <header class="topbar"><button id="menuBtn" class="burger" aria-label="Open menu" aria-expanded="false">☰</button><span id="menuLabel" class="hidden">Overview</span><div id="menuPanel" class="menu-panel hidden"><button class="menu-item" data-go="Overview">Overview</button><button class="menu-item" data-go="Checking">Motorcycle checking</button><button class="menu-item" data-go="Inspection Log">Inspection Log</button><button class="menu-item" data-conn="1">Connection settings</button></div><div class="topbar-title"><div class="crumb">Inventory Management <span>/</span> <span id="crumbTab">Overview</span></div><h2 id="pageTitle">Inventory Overview</h2></div><div class="top-actions"><span id="liveBadge" class="live-badge off"><i></i><span id="liveAgo">connecting…</span></span><label class="year-pill">YEAR END <select id="yearEnd"><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></label><button class="profile-pill" id="profileButton"><span id="topAvatar" class="mini-avatar"></span><span id="topName">CHECKER</span><span class="chevron">⌄</span></button><div id="profMenu" class="prof-menu hidden" role="menu"></div></div></header><nav class="tabbar" aria-label="Sections"><select id="mobileNav" class="mobile-nav hidden" aria-label="Section"><option value="Overview">Overview</option><option value="Checking">Motorcycle checking</option><option value="Inspection Log">Inspection Log</option></select><button class="nav-item active" data-tab="Overview"><span class="nav-icon">▦</span>Overview</button><button class="nav-item" data-tab="Inspection Log"><span class="nav-icon">☑</span>Inspection Log <span id="navCount" class="nav-count">0</span></button><button class="nav-item hidden" id="settingsNav"><span class="nav-icon">⚙</span>Connection Settings</button><div class="tabbar-status hidden"><div class="sidebar-bottom"><div class="connection-state"><span id="stateDot" class="state-dot"></span><span id="connectionLabel">Sheets not connected</span></div><div class="side-user"><span id="sideAvatar" class="mini-avatar"></span><span><b id="sideName">CHECKER</b><small>Inventory Checker</small></span><button class="icon-button" id="logoutButton" title="Log out">↪</button></div></div></div></nav>
+      <header class="topbar"><span class="tb-logo"><svg class="logo-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b2559"/><path d="M52 238 L256 128 L460 238 Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><rect x="84" y="246" width="344" height="158" fill="#3f74cf"/><rect x="156" y="284" width="200" height="120" rx="6" fill="#0b2559"/><g stroke="#7fb0ff" stroke-width="10" stroke-linecap="round"><path d="M172 314 H340"/><path d="M172 344 H340"/><path d="M172 374 H340"/></g></svg></span><button id="menuBtn" class="burger" aria-label="Open menu" aria-expanded="false">☰</button><span id="menuLabel" class="hidden">Overview</span><div id="menuPanel" class="menu-panel hidden"><button class="menu-item" data-go="Overview">Overview</button><button class="menu-item" data-go="Checking">Motorcycle checking</button><button class="menu-item" data-go="Inspection Log">Inspection Log</button><button class="menu-item" data-conn="1">Connection settings</button></div><div class="topbar-title"><div class="crumb">Inventory Management <span>/</span> <span id="crumbTab">Overview</span></div><h2 id="pageTitle">Inventory Overview</h2></div><div class="top-actions"><span id="liveBadge" class="live-badge off"><i></i><span id="liveAgo">connecting…</span></span><label class="year-pill">YEAR END <select id="yearEnd"><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></label><button class="profile-pill" id="profileButton"><span id="topAvatar" class="mini-avatar"></span><span id="topName">CHECKER</span><span class="chevron">⌄</span></button><div id="profMenu" class="prof-menu hidden" role="menu"></div></div></header><nav class="tabbar" aria-label="Sections"><select id="mobileNav" class="mobile-nav hidden" aria-label="Section"><option value="Overview">Overview</option><option value="Checking">Motorcycle checking</option><option value="Inspection Log">Inspection Log</option></select><button class="nav-item active" data-tab="Overview"><span class="nav-icon">▦</span>Overview</button><button class="nav-item" data-tab="Inspection Log"><span class="nav-icon">☑</span>Inspection Log <span id="navCount" class="nav-count">0</span></button><button class="nav-item hidden" id="settingsNav"><span class="nav-icon">⚙</span>Connection Settings</button><div class="tabbar-status hidden"><div class="sidebar-bottom"><div class="connection-state"><span id="stateDot" class="state-dot"></span><span id="connectionLabel">Sheets not connected</span></div><div class="side-user"><span id="sideAvatar" class="mini-avatar"></span><span><b id="sideName">CHECKER</b><small>Inventory Checker</small></span><button class="icon-button" id="logoutButton" title="Log out">↪</button></div></div></div></nav>
       <div id="statStrip" class="stat-strip hidden"><div class="ss-row"><div class="ss"><span>Total</span><b id="ssTotal">0</b></div><div class="ss"><span>Checked</span><b><span id="ssChecked">0</span><small id="ssOf"> / 0</small></b></div></div><div class="ss-row"><div class="ss ok"><span>Matched</span><b id="ssOk">0</b></div><div class="ss left"><span>Left</span><b id="ssLeft">0</b></div></div></div>
       <div id="topSearchBar" class="top-search hidden"><label class="top-search-box"><svg class="ic" viewBox="0 0 24 24" width="17" height="17"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="topSearch" placeholder="Search last 5 digits" inputmode="search" autocomplete="off"><button id="topClear" class="hidden" type="button" aria-label="Clear search"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></label><select id="topFilter" aria-label="Filter units"><option>All Units</option><option>Brand New</option><option>Repossessed</option><option>Not checked</option><option>Incomplete</option></select><div class="seg" role="group" aria-label="View"><button type="button" data-view="compact" title="Compact: unit, model, engine, frame, color"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg><span>Compact</span></button><button type="button" data-view="details" title="Details: full cards"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg><span>Details</span></button></div></div>
+      <div id="startCard" class="start-card hidden"><div class="sc-ic">＋</div><h3>Start the new year</h3><p>Walang makikitang lumang data dito. I-upload muna ang bagong 2026 file. Ang 2024 at 2025 (kasama ang previous location) ay nananatiling ligtas sa Google Sheets at awtomatikong kokopyahin sa bagong tab.</p><div class="sc-btns"><button type="button" class="sc-btn" data-add="repo"><span>＋</span>Repo Units 2026</button><button type="button" class="sc-btn" data-add="bn"><span>＋</span>Brand New 2026</button><button type="button" class="sc-btn" data-add="brand"><span>＋</span>Motor Brands 2026</button><button type="button" class="sc-btn" data-add="bnchina"><span>＋</span>BN China 2026</button><button type="button" class="sc-btn" data-add="other"><span>＋</span>Others 2026</button></div><button type="button" id="startShowOld" class="sc-link">Show old data (2024–2025)</button></div>
       <div id="tabStrip" class="tab-strip" aria-label="Sheet groups"></div>
       <div id="subTabStrip" class="sub-strip" aria-label="Tabs in this group"></div>
       <div id="tabSelects" class="tab-selects"><select id="selGroup" aria-label="Group"></select><select id="selTab" aria-label="Tab"></select><button id="selAdd" type="button" class="hidden" aria-label="Upload new data"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></div>
@@ -384,7 +388,7 @@ tr.row-ok td{border-bottom:1px solid rgba(255,255,255,.35)}
 
   <div id="inspectionModal" class="modal-backdrop hidden"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="inspectionTitle"><div class="modal-heading"><div><div class="eyebrow">UNIT INSPECTION</div><h3 id="inspectionTitle">Motorcycle</h3><p id="inspectionSubtitle">Inventory unit details</p></div><button class="icon-button" data-close="inspectionModal">✕</button></div><div id="unitDetails" class="unit-detail-grid"></div><div class="result-options" style="display:none"><button id="matchedOption" type="button"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Complete</button><button id="discrepancyOption" type="button"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg> Incomplete</button></div><label class="form-label" for="remarkInput">Remarks</label><textarea id="remarkInput" placeholder="Remarks for this year (optional)"></textarea><div class="attribution"><span id="modalAvatar" class="mini-avatar"></span><span>Checker: <b id="modalChecker">CHECKER</b><small>Current signed-in profile</small></span></div><div class="modal-actions"><button class="outline-button" data-close="inspectionModal">Cancel</button><button class="primary-button" id="saveInspection">Save inspection</button></div></section></div>
   <div id="reportModal" class="modal-backdrop hidden"><section class="modal rep-modal" role="dialog" aria-modal="true"><div class="modal-heading"><div><div class="eyebrow">REPORT</div><h3 id="repTitle">Inventory report</h3><p id="repSub"></p></div><button class="icon-button no-print" data-close="reportModal">✕</button></div><div id="repBody"></div><div class="rep-actions no-print"><button class="primary-button" id="repPrint">🖨 Print / Save PDF</button><button class="outline-button" id="repCsv">⬇ Download CSV</button><button class="outline-button" id="repDisc">Incomplete only (CSV)</button></div></section></div>
-<div id="uploadModal" class="modal-backdrop hidden"><section class="modal rep-modal" role="dialog" aria-modal="true"><div class="modal-heading"><div><div class="eyebrow">UPLOAD</div><h3>Upload new year data</h3><p>Creates a new tab in your Google Sheet from an Excel or CSV file. The new tab starts unchecked.</p></div><button class="icon-button" data-close="uploadModal">✕</button></div><div class="up-row"><label>Type<select id="upKind" class="settings-input"><option value="repo">Repo Units</option><option value="bn">Brand New</option><option value="brand">Honda / Kawasaki / Suzuki / Yamaha (replace)</option></select></label><label>New tab name<input id="upName" class="settings-input" autocomplete="off"><small id="upNameNote" style="color:#c8433b"></small></label></div><label class="up-layout">Copy design from<select id="upTpl" class="settings-input"></select><span style="display:block;font-weight:400;color:#8995a8;margin-top:4px">The new tab is a copy of this tab (same title, colours and dropdowns) with the new data. Last year's AUDITOR / LOCATION become the previous-year columns.</span></label>
+<div id="uploadModal" class="modal-backdrop hidden"><section class="modal rep-modal" role="dialog" aria-modal="true"><div class="modal-heading"><div><div class="eyebrow">UPLOAD</div><h3>Upload new year data</h3><p>Creates a new tab in your Google Sheet from an Excel or CSV file. The new tab starts unchecked.</p></div><button class="icon-button" data-close="uploadModal">✕</button></div><div class="up-row"><label>Type<select id="upKind" class="settings-input"><option value="repo">Repo Units</option><option value="bn">Brand New</option><option value="bnchina">BN China</option><option value="other">Others</option><option value="brand">Honda / Kawasaki / Suzuki / Yamaha (replace)</option></select></label><label>New tab name<input id="upName" class="settings-input" autocomplete="off"><small id="upNameNote" style="color:#c8433b"></small></label></div><label class="up-layout">Copy design from<select id="upTpl" class="settings-input"></select><span style="display:block;font-weight:400;color:#8995a8;margin-top:4px">The new tab is a copy of this tab (same title, colours and dropdowns) with the new data. Last year's AUDITOR / LOCATION become the previous-year columns.</span></label>
 <label class="up-layout">File layout<select id="upLayout" class="settings-input"><option value="auto">Auto: read the header names, otherwise fixed columns</option><option value="fixed">Fixed columns: C model · D engine · E frame · F status · G color · I encoded date · J age</option></select></label>
 <label class="up-drop" id="upDrop" for="upFile"><b id="upDropTitle">Tap here to choose a file</b><small id="upDropSub">Excel (.xls, .xlsx) or CSV</small></label><input id="upFile" type="file" accept=".xls,.xlsx,.csv,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden"><div id="upResult"></div><div class="rep-actions"><button class="primary-button" id="upCreate" disabled>Create tab in Google Sheet</button><span class="up-hint" id="upHint"></span></div></section></div>
 <div id="settingsModal" class="modal-backdrop hidden"><section class="modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal-heading"><div><div class="eyebrow">INTEGRATION</div><h3 id="settingsTitle">Google Sheets connection</h3><p>Prepare the Apps Script web app endpoint.</p></div><button class="icon-button" data-close="settingsModal">✕</button></div><div class="connection-warning"><span>▤</span><div><b id="warnTitle">Live sync is not active yet</b><p id="warnText">Paste the deployed Apps Script Web App URL (ends in /exec) to connect.</p></div></div><label class="form-label" for="scriptUrl">Apps Script Web App URL</label><input id="scriptUrl" class="settings-input" placeholder="https://script.google.com/macros/s/.../exec"><div class="helper-text">Paste the URL from Deploy &rarr; Manage deployments in Apps Script (deployed as a Web app, access: Anyone). The dashboard reads units from your sheet and writes each inspection back to it.</div><button class="outline-button" id="testConn" type="button" style="margin-top:14px">⚡ &nbsp; Test connection</button><pre id="testResult" class="hidden" style="white-space:pre-wrap;word-break:break-word;background:#f6f8fc;border:1px solid #e2e8f1;border-radius:8px;padding:12px;font-size:14px;line-height:1.55;color:#40506a;margin:12px 0 0;font-family:inherit"></pre><div class="modal-actions"><button class="outline-button" data-close="settingsModal">Cancel</button><button class="primary-button" id="saveSettings">Save URL</button></div></section></div>
@@ -407,12 +411,13 @@ tr.row-ok td{border-bottom:1px solid rgba(255,255,255,.35)}
    ===================================================================== */
 const CONFIG=(function(){
   const base={
-    version:'v44', brand:'MOTORLANDIA',
+    version:'v45', brand:'MOTORLANDIA',
     scriptUrl:'https://script.google.com/macros/s/AKfycbz2IolmcHoTvbaKhg2arx_mnT5_w8x-xtpWeNx3T6zWk9wUm9c2XSwLoDbfWKTK_ifxzw/exec',
     scriptToken:'',                 // must match SECRET_TOKEN in Code.gs
     pageSize:100,                   // rows shown before "show more"
-    pollMs:5000,                    // lightweight "has anything changed?" check
-    fullSyncMs:60000,               // forced full reload interval
+    pollMs:3000,                    // lightweight "has anything changed?" check
+    fullSyncMs:180000,               // forced full reload interval
+    showFromYear:2026,              // tabs/units of earlier years are HIDDEN here (kept safe in Google Sheets). 0 = show every year
     toastMs:9000,
     checkers:[                      // add/remove people here or in Preferences
       {name:'KARL',color:'#2c9d5b',role:'Inventory Checker'},
@@ -478,16 +483,17 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
     let tabFilter='',lastRev='',lastFull=0,failCount=0,needFull=false,revOK=true,pageSize=CONFIG.pageSize,lastKey='',viewMode=(()=>{try{return localStorage.getItem('motorlandia_view')||'compact'}catch(e){return 'compact'}})();
     function inGroup(u){return !tabFilter||u.sheet===tabFilter}
     function visibleUnit(u){return tabFilter?true:!u.dup}
-    function yearMetas(){return (typeof sheetsMeta!=='undefined'&&sheetsMeta.length?sheetsMeta.slice():[...new Set(units.map(u=>u.sheet))].map(n=>({name:n,year:(units.find(u=>u.sheet===n)||{}).year}))).sort((a,b)=>(Number(a.year)||0)-(Number(b.year)||0)||(a.order||0)-(b.order||0))}
+    function yearMetas(){const f=Number(CONFIG.showFromYear)||0;return allMetas().filter(m=>!f||(Number(m.year)||0)>=f)}
+    function allMetas(){return (typeof sheetsMeta!=='undefined'&&sheetsMeta.length?sheetsMeta.slice():[...new Set(units.map(u=>u.sheet))].map(n=>({name:n,year:(units.find(u=>u.sheet===n)||{}).year}))).sort((a,b)=>(Number(a.year)||0)-(Number(b.year)||0)||(a.order||0)-(b.order||0))}
     function presentGroups(){const names=yearMetas().map(m=>groupOf(m.name));return GROUPS.filter(g=>names.includes(g))}
     function ensureGroup(){const g=presentGroups();if(!g.length){tabFilter='';return}if(!g.includes(sheetFilter)){sheetFilter=g[0];tabFilter=''}const tabs=yearMetas().filter(m=>groupOf(m.name)===sheetFilter);if(!tabs.some(m=>m.name===tabFilter)){const ok=tabs.filter(m=>!m.unreadable).sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0)||(a.order||0)-(b.order||0))[0]||tabs[0];tabFilter=ok?ok.name:''}const cur=tabs.find(m=>m.name===tabFilter);if(cur&&String(cur.year)!==repoYear){yearEnd=repoYear=String(cur.year);applyYearEnd()}}
     function inScope(u){return inGroup(u)&&yearOK(u)}
     function scoped(){return units.filter(inScope).filter(u=>locFilter==='All Locations'||u.location===locFilter)}
     function fillLocations(){const sel=$('locFilter');if(!sel)return;const pool=units.filter(u=>inGroup(u)&&yearOK(u));const list=[...new Set(pool.map(u=>u.location).filter(Boolean))].sort();if(locFilter!=='All Locations'&&!list.includes(locFilter))locFilter='All Locations';sel.innerHTML='<option>All Locations</option>'+list.map(l=>`<option>${escapeHtml(l)}</option>`).join('');sel.value=locFilter}
     const hasYearInName=n=>/20\d\d|\b\d{1,2}\.\d{1,2}\.\d{2}\b/.test(n||'');
-    function yearOK(u){return true}
+    function yearOK(u){const f=Number(CONFIG.showFromYear)||0;return !f||(Number(u.year)||0)>=f}
     let sheetsMeta=[],lastSync=0,changed=new Set(),feed=[];
-    function renderSheetChips(){const el=$('tabStrip'),sub=$('subTabStrip');if(!el)return;ensureGroup();const metas=yearMetas();const ICO={'Repo Units':'repo','Brand New':'bike','Motor Brands':'overview','Others':'log'};const LABEL={'Motor Brands':'Brands'};const ADD={'Repo Units':'repo','Brand New':'bn','Motor Brands':'brand'};
+    function renderSheetChips(){const el=$('tabStrip'),sub=$('subTabStrip');if(!el)return;ensureGroup();const sc=$('startCard');if(sc)sc.classList.toggle('hidden',!(liveMode&&!presentGroups().length));const metas=yearMetas();const ICO={'Repo Units':'repo','Brand New':'bike','Motor Brands':'overview','Others':'log'};const LABEL={'Motor Brands':'Brands'};const ADD={'Repo Units':'repo','Brand New':'bn','Motor Brands':'brand','Others':'other'};
       el.innerHTML=presentGroups().map(g=>{const tabs=metas.filter(m=>groupOf(m.name)===g);const allBad=tabs.every(m=>m.unreadable);return `<button class="sheet-chip${g===sheetFilter?' active':''}${allBad?' dim':''}" data-sheet="${escapeHtml(g)}" title="${escapeHtml(tabs.map(m=>m.name).join(', '))}"><span class="chip-ic">${ico(ICO[g])}</span><span>${LABEL[g]||g}</span>${tabs.length>1?`<span class="chip-cnt">${tabs.length} tabs</span>`:''}</button>`}).join('');
       const tabs=metas.filter(m=>groupOf(m.name)===sheetFilter);const pool=units.filter(u=>locFilter==='All Locations'||u.location===locFilter);
       sub.innerHTML=(tabs.length>1||ADD[sheetFilter]?tabs.map(m=>{const p=pool.filter(u=>u.sheet===m.name);const c=p.filter(u=>u.checked).length;return `<button class="sub-pill${m.name===tabFilter?' active':''}${m.unreadable?' dim':''}" data-tab="${escapeHtml(m.name)}" title="${m.unreadable?'No Engine/Chassis headers found in this tab':''}">${escapeHtml(m.name)}<b>${m.unreadable?'–':c+'/'+p.length}</b></button>`}).join(''):'')+(ADD[sheetFilter]?`<button class="sub-pill add" data-add="${ADD[sheetFilter]}" title="Upload new data (creates a new tab in Google Sheets)">${ico('plus')}</button>`:'');
@@ -495,7 +501,7 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
       $('scopeNote').textContent=`${scoped().length} units in ${tabFilter||sheetFilter}${locFilter!=='All Locations'?' • '+locFilter:''}`}
     function renderLive(){const U=scoped();$('checkerBars').innerHTML=checkers.map(c=>{const m=U.filter(u=>u.checker===c.name),bad=m.filter(isIssue).length;return `<div class="cbar"><div><span style="display:inline;background:none;height:auto">${c.name}</span><span style="display:inline;background:none;height:auto;font-weight:600;color:#8995a8">${m.length} checked${bad?' · '+bad+' incomplete':''}</span></div><span><em style="width:${U.length?m.length/U.length*100:0}%;background:${c.color}"></em></span></div>`}).join('');const items=feed.length?feed.map(f=>f.u):U.filter(u=>u.checked).sort((a,b)=>b.row-a.row).slice(0,8);$('feedList').innerHTML=items.length?items.slice(0,8).map(u=>`<div class="feed-item"><span class="type-tag ${isIssue(u)?'issue-tag':'done-tag'}" style="padding:2px 8px">${isIssue(u)?ico('alert'):ico('check')}</span><span><b>${escapeHtml(u.brand)} ${escapeHtml(u.model)}</b> <small style="margin:0">${escapeHtml(String(u.engine).slice(-5))}</small></span><small>${escapeHtml(u.checker)}</small></div>`).join(''):'<div class="feed-item">No checks yet. They will appear here live.</div>'}
     function trackChanges(old){const m=new Map(old.map(u=>[u.id,u])),who={};let n=0;changed=new Set();units.forEach(u=>{const o=m.get(u.id);if(old.length&&u.checked&&(!o||!o.checked||o.inspection!==u.inspection)){changed.add(u.id);n++;who[u.checker]=(who[u.checker]||0)+1;feed.unshift({u})}});feed=feed.slice(0,12);if(n)showToast(`${n} unit${n>1?'s':''} just checked: `+Object.entries(who).map(([k,v])=>k+' '+v).join(', '));lastSync=Date.now();setTimeout(()=>{changed=new Set()},4000)}
-    function syncYears(){const ys=[...new Set([...sheetsMeta.map(s=>String(s.year)),...units.map(u=>String(u.year))].filter(Boolean))].sort().reverse();if(!ys.length)return;if(!ys.includes(yearEnd))yearEnd=ys[0];$('yearEnd').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');repoYear=yearEnd;applyYearEnd()}
+    function syncYears(){const f=Number(CONFIG.showFromYear)||0;let ys=[...new Set([...sheetsMeta.map(s=>String(s.year)),...units.map(u=>String(u.year))].filter(Boolean))].filter(y=>!f||Number(y)>=f).sort().reverse();if(!ys.length&&f)ys=[String(f)];if(!ys.length)return;if(!ys.includes(yearEnd))yearEnd=ys[0];$('yearEnd').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');repoYear=yearEnd;applyYearEnd()}
     function setSheet(n){sheetFilter=n;tabFilter='';if(currentTab==='Overview')showTab('Checking');else renderAll()}
     let inspectionResult = '';
     let toastTimer = null;
@@ -526,23 +532,18 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
       inspectionResult='Matched';
       const u=units.find(x=>String(x.id)===String(selectedUnitId));if(!u)return;
       const remarks=$('remarkInput').value.trim();
-      if(!activeChecker){showToast('Pick who is checking first (top right)');openProf();return}const checker=activeChecker.name; if(!($('locSelect')&&$('locSelect').value)){showToast('Select the location for this year first.');return} const url=getScriptUrl();
+      if(!activeChecker){showToast('Pick who is checking first (top right)');openProf();return}
+      const checker=activeChecker.name;
+      const loc=$('locSelect')?$('locSelect').value:'';
+      if(!loc){showToast('Select the location for this year first.');return}
+      const url=getScriptUrl();
       if(!url){
-        Object.assign(u,{checked:true,checker,inspection:inspectionResult.toUpperCase(),remarks,checkedAt:new Date().toISOString()});
+        Object.assign(u,{checked:true,checker,inspection:'MATCHED',remarks,checkedAt:new Date().toISOString()});
         persistDemo();hideModal('inspectionModal');renderAll();
         showToast('Google Sheets is not connected. Open Connection Settings.');return;
       }
-      if(!liveMode){showToast('Not connected to Google Sheets yet. Open Connection Settings or press Refresh, then try again.');return}
-      const btn=$('saveInspection');btn.disabled=true;btn.textContent='Saving…';
-      try{
-        const payload={action:'saveInspection',token:SCRIPT_TOKEN,sheet:u.sheet,row:u.row,engine:u.engine,chassis:u.chassis,result:inspectionResult.toUpperCase(),remarks,checker,location:($('locSelect')?$('locSelect').value:'')};
-        const data=SERVER_MODE?await gs('apiSaveInspection',payload):await readJson(await fetchT(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}));
-        if(!data.ok)throw new Error(data.error||'Save failed');
-        Object.assign(u,{location:(($('locSelect')?$('locSelect').value:'')||u.location),checked:true,checker:checker.toUpperCase(),inspection:inspectionResult.toUpperCase(),remarks,checkedAt:data.checkedAt,row:data.row,id:data.id});
-        hideModal('inspectionModal');renderAll();showToast('Saved to Google Sheets.');loadFromSheet(true);
-      }catch(err){
-        showToast('Could not save to Google Sheets: '+explainError(err));
-      }finally{btn.disabled=false;btn.textContent='Save inspection'}
+      hideModal('inspectionModal');      // instant: the save continues in the background (see v45 block)
+      queueSave(u,{checker,remarks,loc});
     }
     async function readJson(res){
       const text=await res.text();
@@ -598,13 +599,14 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
         const data=SERVER_MODE?await gs('apiGetUnits',SCRIPT_TOKEN):await readJson(await fetchL(`${url}${url.includes('?')?'&':'?'}action=units&token=${encodeURIComponent(SCRIPT_TOKEN)}&t=${Date.now()}`));
         if(!data.ok)throw new Error(data.error||'Unknown error');
         failCount=0;needFull=false;lastFull=Date.now();if(data.rev!==undefined)lastRev=String(data.rev);
-        const oldUnits=units;units=data.units.map(u=>({...u,remarks:u.remarks||'',checker:u.checker||'',inspection:u.inspection||''}));
+        const oldUnits=units;units=data.units.map(u=>({...u,remarks:u.remarks||'',checker:u.checker||'',inspection:u.inspection||''}));applyPending();
         liveMode=true;sheetsMeta=data.sheets||[];trackChanges(oldUnits);syncYears();try{localStorage.setItem('motorlandia_units_cache',JSON.stringify(units))}catch(e){}
         const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-        setConn('Live: Google Sheets',true,`Synced with Google Sheets • ${units.length} units • updated ${t}`);
+        setConn('Live: Google Sheets',true,`Synced with Google Sheets • ${units.filter(yearOK).length} units • updated ${t}`);
         renderAll();
         if(!units.length)showToast('Connected, but no inventory rows were found. Check that your sheet headers include Engine / Chassis columns.');
-        else if(!silent)showToast(`Loaded ${units.length} units from Google Sheets.`);
+        else if(!units.some(yearOK)){if(!silent)showToast('Connected. Older years are hidden. Tap + to upload the 2026 data.')}
+        else if(!silent)showToast(`Loaded ${units.filter(yearOK).length} units from Google Sheets.`);
         return true;
       }catch(err){
         failCount++;needFull=true;
@@ -625,6 +627,7 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
       setConn('Connecting…',false,'Connecting to Google Sheets…');
       await loadFromSheet(false);
     }
+    $('startCard').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){openUpload(a.dataset.add);return}if(e.target.id==='startShowOld'){CONFIG.showFromYear=0;syncYears();renderAll();showToast('Showing all years for this session.')}});
     document.addEventListener('click',e=>{const checkerButton=e.target.closest('[data-checker]');if(checkerButton){enterWorkspace(checkerButton.dataset.checker);return}const nav=e.target.closest('[data-tab]');if(nav){showTab(nav.dataset.tab);return}const row=e.target.closest('[data-unit-id]');if(row){openInspection(row.dataset.unitId);return}const sc=e.target.closest('[data-sheet]');if(sc){setSheet(sc.dataset.sheet);return}const close=e.target.closest('[data-close]');if(close){hideModal(close.dataset.close);return}});
     $('logoutButton').addEventListener('click',logout);$('profileButton').addEventListener('click',logout);$('startChecking').addEventListener('click',()=>showTab('Checking'));$('viewAll').addEventListener('click',()=>showTab('Checking'));$('settingsNav').addEventListener('click',openSettings);$('matchedOption').addEventListener('click',()=>{inspectionResult='Matched';$('matchedOption').classList.add('chosen');$('discrepancyOption').classList.remove('chosen','issue')});$('discrepancyOption').addEventListener('click',()=>{inspectionResult='Discrepancy';$('discrepancyOption').classList.add('chosen','issue');$('matchedOption').classList.remove('chosen')});$('saveInspection').addEventListener('click',saveInspection);$('saveSettings').addEventListener('click',saveSettings);$('testConn').addEventListener('click',testConnection);$('dismissToast').addEventListener('click',()=>$('toast').classList.add('hidden'));$('refreshButton').addEventListener('click',()=>{if(getScriptUrl())loadFromSheet(false);else showToast('Google Sheets is not connected yet. Open Connection Settings and paste your Web App URL.')});
     ['searchOverview','filterOverview','searchTable','filterTable','brandTable'].forEach(id=>$(id).addEventListener(id.startsWith('search')?'input':'change',renderTables));$('resetFilters').addEventListener('click',()=>{$('searchTable').value='';$('filterTable').value='All Units';$('brandTable').value='All Brands';renderTables()});
@@ -702,11 +705,11 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
     $('repCsv').onclick=()=>dl(`motorlandia_report_${repoYear}.csv`,csvOf(scoped()));
     $('repDisc').onclick=()=>dl(`motorlandia_incomplete_${repoYear}.csv`,csvOf(scoped().filter(isIssue)));
     function parseCsv(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++}else if(ch=='"')q=false;else c+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);c='';if(r.some(x=>x.trim()))rows.push(r);r=[]}else c+=ch}r.push(c);if(r.some(x=>x.trim()))rows.push(r);return rows}
-    const UP={kind:'repo',headers:[],rows:[]},UPG={repo:'Repo Units',bn:'Brand New'};
-    function nextTabName(k){const ms=yearMetas().filter(m=>groupOf(m.name)===UPG[k]&&hasYearInName(m.name));const y=ms.length?Math.max(...ms.map(m=>Number(m.year)||0))+1:new Date().getFullYear();return (k==='repo'?'REPO UNIT ':'FINAL BN ')+y}
-    function tabExists(n){return yearMetas().some(m=>m.name.trim().toLowerCase()===n.trim().toLowerCase())}
-    function fillTpl(){const tabs=yearMetas().filter(m=>groupOf(m.name)===UPG[UP.kind]&&!m.unreadable);const best=(tabs.filter(m=>/final/i.test(m.name)).sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0))[0])||tabs.slice().sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0)||(b.order||0)-(a.order||0))[0];$('upTpl').innerHTML=tabs.map(m=>`<option value="${escapeHtml(m.name)}"${best&&m.name===best.name?' selected':''}>${escapeHtml(m.name)}</option>`).join('')+'<option value="">None (plain new tab)</option>'}
-    function updUpBtn(){const n=$('upName').value.trim();let note='';if(!n)note='Enter a tab name.';else if(tabExists(n))note='A tab with this name already exists.';else if(UP.kind==='repo'&&!/repo/i.test(n))note='A repo tab name must contain REPO.';else if(UP.kind==='bn'&&!/\bbn\b|brand\s*new/i.test(n))note='A brand new tab name must contain BN.';else if(!getScriptUrl()&&!SERVER_MODE)note='Connect Google Sheets first (Connection settings).';$('upNameNote').textContent=note;$('upCreate').disabled=!(UP.rows.length&&!note);$('upHint').textContent=!UP.rows.length?'Choose a CSV file first.':(note?'':'Ready.')}
+    const UP={kind:'repo',headers:[],rows:[]},UPG={repo:'Repo Units',bn:'Brand New',bnchina:'Brand New',other:'Others'};
+    function nextTabName(k){const ms=allMetas().filter(m=>groupOf(m.name)===UPG[k]&&hasYearInName(m.name)&&(k==='bnchina'?/china/i.test(m.name):k==='bn'?!/china/i.test(m.name):true));const y=ms.length?Math.max(...ms.map(m=>Number(m.year)||0))+1:new Date().getFullYear();if(k==='bnchina'||k==='other'){const last=ms.slice().sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0))[0];if(last&&/20\d\d/.test(last.name))return last.name.replace(/20\d\d/,String(y));return (k==='bnchina'?'BN CHINA ':'OTHERS ')+y}return (k==='repo'?'REPO UNIT ':'FINAL BN ')+y}
+    function tabExists(n){return allMetas().some(m=>m.name.trim().toLowerCase()===n.trim().toLowerCase())}
+    function fillTpl(){const tabs=allMetas().filter(m=>groupOf(m.name)===UPG[UP.kind]&&!m.unreadable);const pick=UP.kind==='bnchina'?tabs.filter(m=>/china/i.test(m.name)):UP.kind==='bn'?tabs.filter(m=>!/china/i.test(m.name)):tabs;const best=(pick.filter(m=>/final/i.test(m.name)||UP.kind==='bnchina'||UP.kind==='other').sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0))[0])||pick.slice().sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0)||(b.order||0)-(a.order||0))[0]||tabs[0];$('upTpl').innerHTML=tabs.map(m=>`<option value="${escapeHtml(m.name)}"${best&&m.name===best.name?' selected':''}>${escapeHtml(m.name)}</option>`).join('')+'<option value="">None (plain new tab)</option>'}
+    function updUpBtn(){const n=$('upName').value.trim();let note='';if(!n)note='Enter a tab name.';else if(tabExists(n))note='A tab with this name already exists.';else if(UP.kind==='repo'&&!/repo/i.test(n))note='A repo tab name must contain REPO.';else if((UP.kind==='bn'||UP.kind==='bnchina')&&!/\bbn\b|brand\s*new/i.test(n))note='A brand new tab name must contain BN.';else if(!getScriptUrl()&&!SERVER_MODE)note='Connect Google Sheets first (Connection settings).';$('upNameNote').textContent=note;$('upCreate').disabled=!(UP.rows.length&&!note);$('upHint').textContent=!UP.rows.length?'Choose a CSV file first.':(note?'':'Ready.')}
     function layoutText(){const o=$('upLayout').querySelector('option[value=fixed]');if(o)o.textContent=UP.kind==='repo'?'Fixed columns (repo): A no · C branch · D model · E engine · F frame · H color · J encoded date · K days':'Fixed columns: C model · D engine · E frame · F status · G color · I encoded date · J age'}
     function openUpload(k){UP.kind=k||'repo';UP.headers=[];UP.rows=[];UP.raw=null;$('upLayout').value='auto';$('upKind').value=UP.kind;layoutText();fillTpl();$('upName').value=nextTabName(UP.kind);$('upFile').value='';$('upResult').innerHTML='';$('upDrop').classList.remove('has-file');$('upDropTitle').textContent='Tap here to choose a file';$('upDropSub').textContent='Excel (.xls, .xlsx) or CSV';updUpBtn();openModal('uploadModal')}
     $('upKind').onchange=()=>{UP.kind=$('upKind').value;layoutText();fillTpl();$('upName').value=nextTabName(UP.kind);if(UP.raw)readUpload();updUpBtn()};$('upName').oninput=updUpBtn;
@@ -733,7 +736,7 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
     async function ensureXlsx(){if(window.XLSX)return;try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js')}catch(e){await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js')}}
     async function fileToRows(f){if(/\.(xls|xlsx|xlsm)$/i.test(f.name)){await ensureXlsx();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];return XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:'',blankrows:false}).map(r=>r.map(x=>String(x??'').replace(/\s+/g,' ').trim()))}return parseCsv((await f.text()).replace(/^\ufeff/,''))}
     $('upFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;UP.file=f.name;$('upDropTitle').textContent='Reading '+f.name+'…';try{UP.raw=await fileToRows(f)}catch(err){UP.raw=null;UP.rows=[];$('upDrop').classList.remove('has-file');$('upDropTitle').textContent='Tap here to choose a file';$('upResult').innerHTML='<p style="color:#c8433b"><b>Could not read this file.</b> '+(/\.(xls|xlsx|xlsm)$/i.test(f.name)?'The Excel reader needs an internet connection. Connect, or save the file as CSV and try again.':'Save it as CSV and try again.')+'</p>';updUpBtn();return}readUpload()};$('upLayout').onchange=readUpload;
-    $('upCreate').onclick=async()=>{const name=$('upName').value.trim(),btn=$('upCreate');btn.disabled=true;const t0=Date.now(),tick=setInterval(()=>{btn.textContent=`Creating tab… ${Math.round((Date.now()-t0)/1000)}s`},500);btn.textContent='Uploading '+UP.rows.length+' units…';try{const payload={action:'createTab',token:SCRIPT_TOKEN,kind:UP.kind,name,headers:UP.headers,rows:UP.rows,layout:UP.layout||'auto',template:$('upTpl').value};const data=SERVER_MODE?await gs('apiCreateTab',payload):await readJson(await fetch(getScriptUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:AbortSignal.timeout(120000)}));if(!data.ok)throw new Error(data.error||'Could not create the tab');hideModal('uploadModal');
+    $('upCreate').onclick=async()=>{const name=$('upName').value.trim(),btn=$('upCreate');btn.disabled=true;const t0=Date.now(),tick=setInterval(()=>{btn.textContent=`Creating tab… ${Math.round((Date.now()-t0)/1000)}s`},500);btn.textContent='Uploading '+UP.rows.length+' units…';try{const payload={action:'createTab',token:SCRIPT_TOKEN,kind:(UP.kind==='bnchina'?'bn':UP.kind),name,headers:UP.headers,rows:UP.rows,layout:UP.layout||'auto',template:$('upTpl').value};const data=SERVER_MODE?await gs('apiCreateTab',payload):await readJson(await fetch(getScriptUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:AbortSignal.timeout(120000)}));if(!data.ok)throw new Error(data.error||'Could not create the tab');hideModal('uploadModal');
         if(data.units&&data.sheet){const norm=u=>({...u,remarks:u.remarks||'',checker:u.checker||'',inspection:u.inspection||''});units=units.filter(u=>u.sheet!==data.name).concat(data.units.map(norm));sheetsMeta=sheetsMeta.filter(m=>m.name!==data.name).concat([data.sheet]);syncYears();lastSync=Date.now();try{localStorage.setItem('motorlandia_units_cache',JSON.stringify(units))}catch(e){}setTimeout(()=>loadFromSheet(true),2500)}
         else{for(let i=0;i<5&&!sheetsMeta.some(m=>m.name===data.name);i++){await loadFromSheet(false);if(!sheetsMeta.some(m=>m.name===data.name))await new Promise(r=>setTimeout(r,800))}}
         sheetFilter=UPG[UP.kind];tabFilter=data.name;renderAll();showToast(`Created tab "${data.name}" with ${data.rows} units${data.template?' (design copied from '+data.template+')':''}.`)}catch(err){showToast('Could not create the tab: '+explainError(err))}finally{clearInterval(tick);btn.textContent='Create tab in Google Sheet';updUpBtn()}};
@@ -752,9 +755,22 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
       if(!activeChecker||document.hidden||syncing)return;
       const url=getScriptUrl();if(!url&&!SERVER_MODE)return;
       const busy=!$('inspectionModal').classList.contains('hidden');
-      if(SERVER_MODE||!revOK||needFull){if(!busy&&Date.now()-lastFull>(needFull?3000:15000))loadFromSheet(true);return}
+      if(needFull||(!SERVER_MODE&&!deltaOK&&!revOK)){if(!busy&&Date.now()-lastFull>(needFull?3000:15000))loadFromSheet(true);return}
       try{
-        const r=await readJson(await fetch(`${url}${url.includes('?')?'&':'?'}action=rev&token=${encodeURIComponent(SCRIPT_TOKEN)}&t=${Date.now()}`,{signal:AbortSignal.timeout(10000)}));
+        let r;
+        if(deltaOK){
+          r=SERVER_MODE?await gs('apiChanges',String(lastRev||0),SCRIPT_TOKEN):await readJson(await fetch(`${url}${url.includes('?')?'&':'?'}action=changes&since=${encodeURIComponent(lastRev||0)}&token=${encodeURIComponent(SCRIPT_TOKEN)}&t=${Date.now()}`,{signal:AbortSignal.timeout(10000)}));
+          if(Array.isArray(r.units)){deltaOK=false;if(!busy)loadFromSheet(true);return}   // old script without delta sync
+          if(r.ok===false)throw new Error(r.error||'changes');
+          failCount=0;
+          if(r.full){if(!busy)loadFromSheet(true);return}
+          if(r.patches&&r.patches.length)applyPatches(r.patches);
+          if(r.rev!==undefined)lastRev=String(r.rev);
+          lastSync=Date.now();if(!liveMode){liveMode=true;setConn('Live: Google Sheets',true,'Synced with Google Sheets')}
+          if(Date.now()-lastFull>CONFIG.fullSyncMs&&!busy)loadFromSheet(true);
+          return;
+        }
+        r=await readJson(await fetch(`${url}${url.includes('?')?'&':'?'}action=rev&token=${encodeURIComponent(SCRIPT_TOKEN)}&t=${Date.now()}`,{signal:AbortSignal.timeout(10000)}));
         if(r.rev===undefined){revOK=false;return}
         if(!r.ok)throw new Error(r.error||'rev');
         failCount=0;
@@ -862,7 +878,7 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
         try{
           const data=SERVER_MODE?await gs('apiAddUnit',p):await readJson(await fetchL(getScriptUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}));
           if(!data.ok)throw new Error(data.error||'Could not add the unit');
-          const m=yearMetas().find(x=>x.name===p.sheet)||{};
+          const m=allMetas().find(x=>x.name===p.sheet)||{};
           units.push({id:data.id||p.sheet+'|'+data.row,sheet:p.sheet,year:String(m.year||(p.sheet.match(/20\d\d/)||[''])[0]),row:data.row,inventory:/repo/i.test(p.sheet)?'Repossessed':'Brand New',brand:p.brand,model:p.model,engine:p.engine,chassis:p.chassis,branch:p.branch,location:p.location,locationNow:p.location,locationPrev:'',status:/repo/i.test(p.sheet)?'REPO':'NEW',color:p.color,checker:'',checkerPrev:'',inspection:'',remarks:'',remarksHist:[],checked:false,dup:false,dupOf:''});
           hideModal('addUnitModal');tabFilter=p.sheet;renderAll();showToast('Added '+p.model+' to '+p.sheet+'.');loadFromSheet(true);
         }catch(err){showToast('Could not add: '+(err&&err.message||err));btn.disabled=false;btn.textContent='Add unit'}
@@ -898,16 +914,16 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
       function findByText(text){
         const t=norm(text);if(t.length<6)return {hits:[],how:''};
         const has=(u,fn)=>[u.engine,u.chassis].some(v=>{const n=norm(v);return fn(n)});
-        let hits=units.filter(u=>has(u,n=>n.length>=6&&t.includes(n)));
+        let hits=units.filter(yearOK).filter(u=>has(u,n=>n.length>=6&&t.includes(n)));
         if(hits.length)return {hits,how:'exact'};
-        return {hits:units.filter(u=>has(u,n=>n.length>=8&&t.includes(n.slice(-6)))),how:'partial'};
+        return {hits:units.filter(yearOK).filter(u=>has(u,n=>n.length>=8&&t.includes(n.slice(-6)))),how:'partial'};
       }
       function findUnit(r){
         const e=norm(r.engine),c=norm(r.chassis);if(!e&&!c)return {hits:[],how:''};
-        let hits=units.filter(u=>(e&&norm(u.engine)===e)||(c&&norm(u.chassis)===c));
+        let hits=units.filter(yearOK).filter(u=>(e&&norm(u.engine)===e)||(c&&norm(u.chassis)===c));
         if(hits.length)return {hits,how:'exact'};
         const tail=x=>x.length>=6?x.slice(-6):'';
-        hits=units.filter(u=>[[e,u.engine],[e,u.chassis],[c,u.engine],[c,u.chassis]].some(([a,b])=>tail(a)&&norm(b).endsWith(tail(a))));
+        hits=units.filter(yearOK).filter(u=>[[e,u.engine],[e,u.chassis],[c,u.engine],[c,u.chassis]].some(([a,b])=>tail(a)&&norm(b).endsWith(tail(a))));
         return {hits,how:'partial'};
       }
       inp.onchange=async()=>{
@@ -1032,7 +1048,7 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
       const add=document.createElement('button');
       add.id='yearAdd';add.type='button';add.title='Add next year';add.setAttribute('aria-label','Add next year');
       add.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>';
-      add.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openUpload(sheetFilter==='Brand New'?'bn':sheetFilter==='Motor Brands'?'brand':'repo')});
+      add.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openUpload(sheetFilter==='Brand New'?'bn':sheetFilter==='Motor Brands'?'brand':sheetFilter==='Others'?'other':'repo')});
       pill.appendChild(add);
 
       /* Scan item at the top of ACTIONS in the burger menu */
@@ -1056,7 +1072,7 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
       const warn=document.createElement('div');warn.id='upBrandWarn';warn.className='hidden';warn.style.cssText='background:#fff4e5;border:1px solid #f2d3a0;color:#8a5a00;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;margin:4px 0 10px';
       warn.innerHTML='⚠ The <b>old data</b> in the chosen tab is replaced by the uploaded file (same template, same headers). A <b>hidden backup copy</b> of the old tab is kept in your Google Sheet.';
       wrap.parentNode.insertBefore(warn,wrap.nextSibling);
-      const brandTabs=()=>yearMetas().filter(m=>groupOf(m.name)==='Motor Brands'&&!m.unreadable).sort((a,b)=>(a.order||0)-(b.order||0));
+      const brandTabs=()=>allMetas().filter(m=>groupOf(m.name)==='Motor Brands'&&!m.unreadable).sort((a,b)=>(a.order||0)-(b.order||0));
       const mode=()=>UP.kind==='brand';
       function applyBrand(tab){
         const on=mode();
@@ -1129,6 +1145,183 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
       };
       $('menuPanel').addEventListener('click',e=>{const b=e.target.closest('[data-act="brandup"]');if(!b)return;e.stopPropagation();closeDrawer();openUpload('brand')},true);
     })();
+
+    /* ---------- v45: instant saves in the background, retry queue, failure alerts, several checkers at once ---------- */
+    var SQ_KEY='motorlandia_saveq_v2',saveQ=[],qBusy=false,qTimer=null,deltaOK=true,lastOk=0;
+    const Q_BACKOFF=[2,4,8,15,30,60],Q_MAX=6;
+    try{saveQ=JSON.parse(localStorage.getItem(SQ_KEY)||'[]')||[]}catch(e){saveQ=[]}
+    saveQ.forEach(j=>{if(j.status==='inflight')j.status='queued';j.next=0});
+
+    (function(){
+      const st=document.createElement('style');
+      st.textContent=`.unsaved{outline:2px dashed #e5a33b!important;outline-offset:-2px}.unsaved>td{box-shadow:inset 0 -3px 0 #e5a33b}
+      #saveStat{position:fixed;left:14px;bottom:14px;z-index:9998;background:#1c2940;color:#fff;border-radius:20px;padding:7px 14px;font:600 13px/1.2 'DM Sans',Arial,sans-serif;box-shadow:0 4px 16px #0004;display:none;cursor:default}
+      #saveStat.bad{background:#c8433b;cursor:pointer}#saveStat.ok{background:#1f8a56}
+      #saveAlert{position:fixed;top:0;left:0;right:0;z-index:9999;display:none;padding:10px 14px;color:#fff;font:600 14px/1.35 'DM Sans',Arial,sans-serif;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;box-shadow:0 4px 18px #0005}
+      #saveAlert.err{background:#c8433b}#saveAlert.warn{background:#d9901a}#saveAlert button{border:0;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer}`;
+      document.head.appendChild(st);
+      const a=document.createElement('div');a.id='saveAlert';document.body.appendChild(a);
+      const p=document.createElement('div');p.id='saveStat';document.body.appendChild(p);
+      a.addEventListener('click',e=>{if(e.target.closest('[data-qretry]'))retryAll();else if(e.target.closest('[data-qdiscard]'))discardFailed()});
+      p.addEventListener('click',()=>{if(p.classList.contains('bad'))retryAll()});
+    })();
+
+    function persistQ(){try{localStorage.setItem(SQ_KEY,JSON.stringify(saveQ))}catch(e){}}
+    function qid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+    function unitKey(j){return j.payload.sheet+'|'+j.payload.engine}
+    function removeJob(j){saveQ=saveQ.filter(x=>x!==j);persistQ()}
+    function findUnit(j){return units.find(x=>x.id===j.unitId)||units.find(x=>x.sheet===j.payload.sheet&&x.engine===j.payload.engine&&(!j.payload.chassis||x.chassis===j.payload.chassis))}
+    function applyPending(){if(!saveQ||!saveQ.length)return;saveQ.forEach(j=>{if(j.step!=='save')return;const u=findUnit(j);if(u)Object.assign(u,j.opt)})}
+    function markPending(){
+      document.querySelectorAll('.unsaved').forEach(el=>el.classList.remove('unsaved'));
+      if(!saveQ||!saveQ.length)return;
+      const ids=new Set(saveQ.filter(j=>j.step==='save').map(j=>j.unitId));
+      if(ids.size)document.querySelectorAll('[data-unit-id]').forEach(el=>{if(ids.has(el.dataset.unitId))el.classList.add('unsaved')});
+    }
+    ['renderAll','renderTables','renderCompact'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){const r=f.apply(this,arguments);try{markPending()}catch(e){}return r}});
+
+    /* ----- one save = optimistic screen update + a queued job ----- */
+    function queueSave(u,f){
+      const checker=String(f.checker).toUpperCase();
+      const opt={checked:true,checker,inspection:'MATCHED',remarks:f.remarks,locationNow:f.loc,location:f.loc};
+      const prior=saveQ.filter(j=>j.step==='save'&&j.unitId===u.id).pop();
+      const expect=f.expect!==undefined?f.expect:(prior?prior.payload.expect:(u.checker||''));
+      const payload={action:'saveInspection',token:SCRIPT_TOKEN,opId:qid(),sheet:u.sheet,row:u.row,engine:u.engine,chassis:u.chassis,result:'MATCHED',remarks:f.remarks,checker,location:f.loc,expect,deferCopies:true};
+      const ex=saveQ.find(j=>j.step==='save'&&j.unitId===u.id&&j.status!=='inflight');
+      if(ex){ex.payload=Object.assign({},ex.payload,{opId:payload.opId,row:u.row,remarks:f.remarks,checker,location:f.loc});ex.opt=opt;ex.status='queued';ex.tries=0;ex.next=0;ex.err=''}
+      else saveQ.push({id:qid(),step:'save',unitId:u.id,label:`${u.brand||''} ${u.model||''} · ${u.engine||''}`.trim(),payload,opt,status:'queued',tries:0,next:0,ts:Date.now()});
+      Object.assign(u,opt);changed.add(u.id);setTimeout(()=>changed.delete(u.id),4000);
+      persistQ();renderAll();updQStatus();pumpQ();
+    }
+    function nextJob(){
+      const now=Date.now();
+      for(let i=0;i<saveQ.length;i++){
+        const j=saveQ[i];
+        if(j.status==='failed'||j.status==='inflight')continue;
+        if(j.next&&j.next>now)continue;
+        const k=unitKey(j);
+        if(saveQ.slice(0,i).some(x=>unitKey(x)===k))continue;     // keep the order of one unit's saves
+        return j;
+      }
+      return null;
+    }
+    async function pumpQ(){
+      if(qBusy)return;qBusy=true;
+      try{
+        let j;
+        while((j=nextJob()))await runJob(j);
+        clearTimeout(qTimer);
+        const w=saveQ.filter(x=>x.status==='retry'&&x.next).map(x=>x.next);
+        if(w.length)qTimer=setTimeout(pumpQ,Math.max(300,Math.min(...w)-Date.now()));
+      }finally{qBusy=false;persistQ();updQStatus();try{markPending()}catch(e){}}
+    }
+    async function postJob(payload){
+      if(SERVER_MODE)return await gs(payload.action==='syncCopies'?'apiSyncCopies':'apiSaveInspection',payload);
+      return await readJson(await fetch(getScriptUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:AbortSignal.timeout(45000)}));
+    }
+    async function runJob(job){
+      job.status='inflight';job.tries=(job.tries||0)+1;updQStatus();
+      try{
+        const data=await postJob(job.payload);
+        if(data&&data.ok)onJobOK(job,data);
+        else if(data&&data.conflict)onConflict(job,data);
+        else throw Object.assign(new Error((data&&data.error)||'Save failed'),{server:true});
+      }catch(err){onJobErr(job,err)}
+    }
+    function onJobOK(job,data){
+      if(job.step==='save'){
+        const u=findUnit(job);
+        if(u){
+          if(data.id&&data.id!==u.id){saveQ.forEach(x=>{if(x.unitId===u.id)x.unitId=data.id});u.id=data.id;u.row=data.row}
+          if(data.patch)applyPatch(u,data.patch);
+        }
+        removeJob(job);
+        if(data.copiesPending){
+          const p=job.payload;
+          saveQ=saveQ.filter(x=>!(x.step==='copies'&&x.status!=='inflight'&&unitKey(x)===unitKey(job)));
+          saveQ.push({id:qid(),step:'copies',unitId:job.unitId,label:job.label,status:'queued',tries:0,next:0,ts:Date.now(),
+            payload:{action:'syncCopies',token:SCRIPT_TOKEN,opId:qid(),sheet:p.sheet,engine:p.engine,chassis:p.chassis,checker:p.checker,result:'MATCHED',remarks:p.remarks,location:p.location}});
+        }
+        if(data.id)renderAll();
+      }else removeJob(job);
+      lastOk=Date.now();persistQ();
+    }
+    function onConflict(job,data){
+      removeJob(job);
+      const u=findUnit(job);
+      if(u&&data.patch)applyPatch(u,data.patch);
+      renderAll();
+      try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}
+      setTimeout(()=>{
+        if(confirm(`${job.label}\n\n${data.by} already checked this unit. Your change was NOT saved.\n\nOverwrite ${data.by}'s check with yours?`)){
+          const uu=findUnit(job);if(uu)queueSave(uu,{checker:job.payload.checker,remarks:job.payload.remarks,loc:job.payload.location,expect:data.by});
+        }
+      },50);
+    }
+    function onJobErr(job,err){
+      const msg=(err&&err.message)||String(err);
+      const net=err&&(err.name==='TypeError'||err.name==='AbortError'||err.name==='TimeoutError');
+      const retryable=net||/lock|busy|timed? ?out|too many|try again|temporar|unavailable|service invoked|rate/i.test(msg);
+      job.err=net?(navigator.onLine===false?'No internet connection':'Could not reach Google Sheets'):msg;
+      if(retryable&&job.tries<Q_MAX){job.status='retry';job.next=Date.now()+Q_BACKOFF[Math.min(job.tries-1,Q_BACKOFF.length-1)]*1000}
+      else{job.status='failed';job.next=0;try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+      persistQ();console.error('Save failed',job,err);
+    }
+    function retryAll(){saveQ.forEach(j=>{if(j.status==='failed'||j.status==='retry'){j.status='queued';j.tries=0;j.next=0}});persistQ();updQStatus();pumpQ()}
+    function discardFailed(){
+      const bad=saveQ.filter(j=>j.status==='failed');if(!bad.length)return;
+      if(!confirm(`Discard ${bad.length} unsaved change${bad.length>1?'s':''}? They will NOT be written to Google Sheets.`))return;
+      saveQ=saveQ.filter(j=>j.status!=='failed');persistQ();updQStatus();loadFromSheet(true);
+    }
+    function applyPatch(u,p){
+      ['checked','checker','inspection','remarks','locationNow'].forEach(k=>{if(p[k]!==undefined)u[k]=p[k]});
+      if(p.locationNow!==undefined)u.location=p.locationNow||u.locationPrev||'';
+      u.checker=u.checker||'';u.inspection=u.inspection||'';u.remarks=u.remarks||'';
+    }
+    function applyPatches(list){
+      const mine=new Set(saveQ.filter(j=>j.step==='save').map(j=>j.unitId)),who={};let n=0,any=false;
+      const me=activeChecker?String(activeChecker.name).toUpperCase():'';
+      list.forEach(p=>{
+        if(mine.has(p.id))return;                                  // my own unsaved change wins until the server confirms it
+        const u=units.find(x=>x.id===p.id);if(!u)return;
+        const was=u.checked&&u.inspection===p.inspection&&u.checker===p.checker;
+        applyPatch(u,p);any=true;
+        if(!was&&p.checked&&!u.dup&&String(p.by||p.checker).toUpperCase()!==me){changed.add(u.id);feed.unshift({u});n++;who[p.checker]=(who[p.checker]||0)+1}
+      });
+      if(!any)return;
+      feed=feed.slice(0,12);
+      if(n)showToast(`${n} unit${n>1?'s':''} just checked: `+Object.entries(who).map(([k,v])=>k+' '+v).join(', '));
+      setTimeout(()=>{changed=new Set()},4000);
+      try{localStorage.setItem('motorlandia_units_cache',JSON.stringify(units))}catch(e){}
+      renderAll();
+    }
+
+    /* ----- what the checker sees: bottom pill + red / amber bar when something is not saved ----- */
+    function updQStatus(){
+      const a=document.getElementById('saveAlert'),p=document.getElementById('saveStat');if(!a||!p)return;
+      const saves=saveQ.filter(j=>j.step==='save');
+      const failed=saveQ.filter(j=>j.status==='failed'),retry=saveQ.filter(j=>j.status==='retry');
+      const short=j=>j.label+(j.err?' ('+j.err+')':'');
+      if(failed.length){
+        a.className='err';a.style.display='flex';
+        a.innerHTML=`<span>⚠ NOT SAVED to Google Sheets: ${escapeHtml(short(failed[0]))}${failed.length>1?` and ${failed.length-1} more`:''}</span><button data-qretry style="background:#fff;color:#c8433b">Retry now</button><button data-qdiscard style="background:#0003;color:#fff">Discard</button>`;
+      }else if(retry.length){
+        a.className='warn';a.style.display='flex';
+        a.innerHTML=`<span>⏳ Saving is taking longer than usual, retrying… ${escapeHtml(short(retry[0]))}${retry.length>1?` +${retry.length-1} more`:''}</span><button data-qretry style="background:#fff;color:#a86a00">Retry now</button>`;
+      }else{a.style.display='none';a.innerHTML=''}
+      p.classList.remove('bad','ok');
+      if(failed.length){p.className='bad';p.textContent=`⚠ ${failed.length} not saved · tap to retry`;p.style.display='block'}
+      else if(saves.length){p.textContent=`⏳ Saving ${saves.length}…`;p.style.display='block'}
+      else if(Date.now()-lastOk<3000){p.className='ok';p.textContent='✓ Saved to Google Sheets';p.style.display='block';setTimeout(updQStatus,3100)}
+      else p.style.display='none';
+      const base=document.title.replace(/^⚠ /,'');document.title=failed.length?'⚠ '+base:base;
+    }
+
+    window.addEventListener('beforeunload',e=>{if(saveQ.some(j=>j.step==='save')){e.preventDefault();e.returnValue=''}});
+    window.addEventListener('online',()=>{if(saveQ.length)retryAll()});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&saveQ.length)pumpQ()});
+    if(saveQ.length&&getScriptUrl()){setTimeout(()=>{applyPending();renderAll();pumpQ()},800)}
+    updQStatus();
 </script>
 </body>
 </html>
