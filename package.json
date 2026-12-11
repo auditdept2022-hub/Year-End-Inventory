@@ -2,13 +2,12 @@
   "name": "motorlandia-inventory",
   "version": "1.0.0",
   "private": true,
-  "description": "Motorlandia Inventory Control - Android app (Capacitor wrapper of the dashboard)",
+  "description": "Motorlandia Inventory Control (Android app)",
   "dependencies": {
     "@capacitor/android": "^6.2.0",
-    "@capacitor/cli": "^6.2.0",
     "@capacitor/core": "^6.2.0"
   },
   "devDependencies": {
-    "@capacitor/assets": "^3.0.5"
+    "@capacitor/cli": "^6.2.0"
   }
 }
