@@ -10,39 +10,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Create Android project (generates AndroidManifest.xml)
-        run: npx cap add android
-
-      - name: Add camera permission (plate scan photo)
+      - run: npm install
+      - run: npx cap add android
+      - name: Add camera permission
         run: |
           M=android/app/src/main/AndroidManifest.xml
           grep -q "android.permission.CAMERA" $M || sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />#' $M
-          grep -n "uses-permission" $M
-
-      - name: Copy web files into Android
-        run: npx cap sync android
-
+      - run: npx cap sync android
       - name: Build debug APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: Motorlandia-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
