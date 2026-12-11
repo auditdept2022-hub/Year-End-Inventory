@@ -1,0 +1,9 @@
+{
+  "appId": "com.motorlandia.inventory",
+  "appName": "Motorlandia Inventory",
+  "webDir": "www",
+  "backgroundColor": "#0b2559",
+  "android": {
+    "allowMixedContent": false
+  }
+}
