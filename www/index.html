@@ -1757,6 +1757,203 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
         closeDrawer();
       },true);
     })();
+
+    /* ---------- v49: EDIT / UNDO a check-in (fix a wrong inspection) ---------- */
+    (function(){
+      const st=document.createElement('style');
+      st.textContent=`.ins-banner{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;border-radius:10px;padding:11px 13px;margin:-8px 0 14px;font-size:13px;line-height:1.45}
+      .ins-banner.view{background:#effaf4;border:1px solid #bfe6d1;color:#246b47}
+      .ins-banner.edit{background:#fff8e9;border:1px solid #f1e4c7;color:#8c6a1c}
+      .ins-banner select{border:1px solid #dfe6f0;border-radius:8px;padding:6px 8px;font-weight:700;color:#354258;background:#fff}
+      #undoInspection{margin-right:auto;color:#c44742;border-color:#f0c9c7}
+      #insEditNote{font-size:12px;color:#8c7b5c;flex-basis:100%}`;
+      document.head.appendChild(st);
+
+      const saveBtn=$('saveInspection'),bar=saveBtn.parentElement;
+      const mk=(id,cls,txt)=>{const b=document.createElement('button');b.type='button';b.id=id;b.className=cls;b.textContent=txt;b.style.display='none';return b};
+      const editBtn=mk('editInspection','primary-button','✏️ Edit inspection');
+      const saveEdit=mk('saveEdit','primary-button','Save changes');
+      const undoBtn=mk('undoInspection','outline-button','Undo check');
+      bar.insertBefore(undoBtn,bar.firstChild);bar.appendChild(editBtn);bar.appendChild(saveEdit);
+      const banner=document.createElement('div');banner.id='insBanner';banner.className='ins-banner view';banner.style.display='none';
+      $('unitDetails').after(banner);
+
+      const cur=()=>units.find(x=>String(x.id)===String(selectedUnitId));
+      function setMode(mode,u){
+        const loc=$('locSelect'),rem=$('remarkInput'),lock=mode==='view';
+        if(loc)loc.disabled=lock;
+        rem.readOnly=lock;rem.style.opacity=lock?'.75':'1';
+        saveBtn.style.display=mode==='new'?'':'none';
+        editBtn.style.display=mode==='view'?'':'none';
+        saveEdit.style.display=mode==='edit'?'':'none';
+        undoBtn.style.display=mode==='edit'?'':'none';
+        if(mode==='new'){banner.style.display='none';return}
+        banner.style.display='flex';banner.className='ins-banner '+mode;
+        if(mode==='view'){
+          banner.innerHTML=`<span>✅ Already checked by <b>${escapeHtml(u.checker||'')}</b>. Wrong entry? Tap <b>Edit inspection</b> to correct it.</span>`;
+        }else{
+          const names=checkers.map(c=>c.name);if(u.checker&&!names.includes(u.checker))names.unshift(u.checker);
+          banner.innerHTML=`<span>✏️ Editing. Checked by</span><select id="editChecker">${names.map(n=>`<option value="${escapeHtml(n)}"${n===u.checker?' selected':''}>${escapeHtml(n)}</option>`).join('')}</select><span id="insEditNote">Fix the location, remarks or checker, then Save changes. Use Undo check if this unit was checked by mistake.</span>`;
+        }
+      }
+
+      const _open=openInspection;
+      openInspection=function(id){
+        _open.apply(this,arguments);
+        const u=units.find(x=>String(x.id)===String(id));
+        if(!u)return;
+        setMode(u.checked?'view':'new',u);
+      };
+
+      editBtn.addEventListener('click',()=>{const u=cur();if(u)setMode('edit',u)});
+
+      saveEdit.addEventListener('click',()=>{
+        const u=cur();if(!u)return;
+        const loc=$('locSelect')?$('locSelect').value:'';
+        if(!loc){showToast('Select the location for this year first.');return}
+        const checker=($('editChecker')&&$('editChecker').value)||u.checker;
+        const remarks=$('remarkInput').value.trim();
+        const expect=u.checker||'';
+        if(!getScriptUrl()){
+          Object.assign(u,{checked:true,checker,inspection:'MATCHED',remarks,locationNow:loc,location:loc});
+          persistDemo();hideModal('inspectionModal');renderAll();showToast('Changes saved (demo mode).');return;
+        }
+        hideModal('inspectionModal');
+        queueSave(u,{checker,remarks,loc,expect});
+        try{Motorlandia.emit('save',u)}catch(e){}
+        showToast('Changes saved. Updating Google Sheets…');
+      });
+
+      undoBtn.addEventListener('click',async()=>{
+        const u=cur();if(!u)return;
+        if(saveQ.some(j=>j.unitId===u.id)){showToast('This unit is still saving. Wait a moment, then try again.');return}
+        if(!confirm(`Undo the check of ${u.brand||''} ${u.model||''} (${u.engine||''})?\n\nThe unit goes back to "Not checked". Its auditor, location and remarks for ${u.year||'this year'} will be cleared.`))return;
+        if(!getScriptUrl()){
+          Object.assign(u,{checked:false,checker:'',inspection:'',remarks:'',locationNow:'',location:u.locationPrev||''});
+          persistDemo();hideModal('inspectionModal');renderAll();showToast('Check undone (demo mode).');return;
+        }
+        undoBtn.disabled=true;undoBtn.textContent='Undoing…';
+        try{
+          const payload={action:'clearInspection',token:SCRIPT_TOKEN,sheet:u.sheet,row:u.row,engine:u.engine,chassis:u.chassis};
+          const data=SERVER_MODE?await gs('apiClearInspection',payload):await readJson(await fetch(getScriptUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:AbortSignal.timeout(60000)}));
+          if(!data||!data.ok)throw new Error((data&&data.error)||'Could not undo the check');
+          const ps=data.patches||[];
+          if(ps[0]){applyPatch(u,ps[0]);if(ps[0].id&&ps[0].id!==u.id){u.id=ps[0].id;u.row=Number(String(ps[0].id).split('|').pop())||u.row}}
+          if(ps.length>1)applyPatches(ps.slice(1));
+          try{localStorage.setItem('motorlandia_units_cache',JSON.stringify(units))}catch(e){}
+          hideModal('inspectionModal');renderAll();
+          showToast('Check undone. The unit is back to "Not checked".');
+        }catch(err){
+          const m=String((err&&err.message)||err);
+          showToast(/unknown action/i.test(m)?'Update the Apps Script to v42 first (see the patch file), then try again.':'Could not undo: '+explainError(err));
+        }finally{undoBtn.disabled=false;undoBtn.textContent='Undo check'}
+      });
+    })();
+
+    /* ---------- v50: burger menu: Refresh (quick) + Full reload data, safe while checking ---------- */
+    (function(){
+      let busyR=false;
+      async function flushPending(){try{if(saveQ&&saveQ.length){retryAll();await pumpQ()}}catch(e){}}
+      function notConnected(){if(!getScriptUrl()&&!SERVER_MODE){showToast('Google Sheets is not connected yet. Open Connection settings and paste your Web App URL.');return true}return false}
+
+      // Quick refresh: only asks the server what changed (fast), falls back to a full read if needed.
+      async function quickRefresh(){
+        if(busyR||notConnected())return;
+        if(syncing){showToast('Already updating, please wait…');return}
+        busyR=true;showToast('Refreshing…');
+        try{
+          await flushPending();
+          const url=getScriptUrl();
+          const r=SERVER_MODE?await gs('apiChanges',String(lastRev||0),SCRIPT_TOKEN):await readJson(await fetch(`${url}${url.includes('?')?'&':'?'}action=changes&since=${encodeURIComponent(lastRev||0)}&token=${encodeURIComponent(SCRIPT_TOKEN)}&t=${Date.now()}`,{signal:AbortSignal.timeout(20000)}));
+          if(Array.isArray(r.units)||r.full){await loadFromSheet(true);showToast('Refreshed: all data re-read from Google Sheets.');return}
+          if(r.ok===false)throw new Error(r.error||'Could not check for changes');
+          const n=(r.patches||[]).length;
+          if(n)applyPatches(r.patches);
+          if(r.rev!==undefined)lastRev=String(r.rev);
+          lastSync=Date.now();failCount=0;
+          if(!liveMode){liveMode=true;setConn('Live: Google Sheets',true,'Synced with Google Sheets')}
+          renderAll();
+          showToast(n?`Refreshed: ${n} unit update${n>1?'s':''} from other checkers.`:'Already up to date.');
+        }catch(err){showToast('Could not refresh: '+explainError(err))}
+        finally{busyR=false}
+      }
+
+      // Full reload: re-reads EVERY unit from the Google Sheet. Your own unsaved changes are kept and re-applied.
+      async function fullReload(){
+        if(busyR||notConnected())return;
+        if(syncing){showToast('Already updating, please wait…');return}
+        busyR=true;showToast('Full reload: reading all data from Google Sheets…');
+        try{
+          await flushPending();
+          const ok=await loadFromSheet(false);
+          if(ok&&saveQ&&saveQ.some(j=>j.step==='save'))showToast('Reloaded. Some of your changes are still saving.');
+        }finally{busyR=false}
+      }
+
+      const st=document.createElement('style');
+      st.textContent=`.dr-quick{display:flex;gap:8px;padding:2px 2px 10px;border-bottom:1px solid #e3e9f3;margin-bottom:4px}
+      .dr-quick button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dfe6f0;background:#fff;border-radius:11px;padding:10px 6px;font-weight:700;font-size:13px;color:#1c2940;cursor:pointer;white-space:nowrap}
+      .dr-quick button:hover{background:#eef3fb}
+      .dr-quick button.full{color:#b8660f;border-color:#f1d9b8;background:#fff8ee}.dr-quick button.full:hover{background:#ffefd6}
+      .dr-quick button svg{width:17px;height:17px}`;
+      document.head.appendChild(st);
+
+      /* ----- v51: burger menu sections are collapsed buttons: tap one to show its items ----- */
+      const COLL=['FILTER UNITS','VIEW','LOCATION FILTER','ACTIONS','TOOLS','SYSTEM'];
+      const openSecs=new Set();
+      const st2=document.createElement('style');
+      st2.textContent=`.dr-toggle{display:flex!important;justify-content:space-between;align-items:center;cursor:pointer;margin:6px 0 0!important;padding:11px 12px!important;background:#fff;border:1px solid #e3e9f3;border-radius:11px;font-size:12px!important;color:#44526a!important;user-select:none}
+      .dr-toggle:hover{background:#eef3fb}
+      .dr-toggle .chev{font-size:15px;line-height:1;transition:transform .15s}
+      .dr-toggle.open{background:#e7eefc;border-color:#c9d9f5;color:#285db8!important}
+      .dr-toggle.open .chev{transform:rotate(90deg)}
+      .dr-body{padding:4px 0 2px}`;
+      document.head.appendChild(st2);
+      function collapseSections(p){
+        [...p.querySelectorAll('.dr-sec')].forEach(h=>{
+          const t=h.textContent.trim();
+          if(h.dataset.cl||!COLL.includes(t))return;
+          const body=document.createElement('div');body.className='dr-body';
+          let n=h.nextSibling;
+          while(n&&!(n.nodeType===1&&n.classList.contains('dr-sec'))){const nx=n.nextSibling;body.appendChild(n);n=nx}
+          h.after(body);
+          const open=openSecs.has(t);
+          h.dataset.cl=t;h.classList.add('dr-toggle');h.classList.toggle('open',open);
+          h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded',open?'true':'false');
+          h.innerHTML='<span>'+t+'</span><span class="chev">›</span>';
+          body.style.display=open?'':'none';
+        });
+      }
+      function toggleSec(h){
+        const t=h.dataset.cl,body=h.nextElementSibling;if(!body)return;
+        const open=!openSecs.has(t);
+        if(open)openSecs.add(t);else openSecs.delete(t);
+        h.classList.toggle('open',open);h.setAttribute('aria-expanded',open?'true':'false');
+        body.style.display=open?'':'none';
+      }
+      $('menuPanel').addEventListener('click',e=>{const h=e.target.closest('.dr-toggle');if(!h)return;e.stopPropagation();toggleSec(h)},true);
+      $('menuPanel').addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.dr-toggle');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleSec(h)}});
+      const _cd=closeDrawer;closeDrawer=function(){openSecs.clear();return _cd.apply(this,arguments)};
+
+      const _rd=renderDrawer;
+      renderDrawer=function(){
+        _rd.apply(this,arguments);
+        const p=$('menuPanel');
+        const old=p.querySelector('[data-act="refresh"]');
+        if(old)old.style.display='none';          // kept (other menu code anchors to it) but hidden: the buttons are at the top now
+        if(!p.querySelector('.dr-quick')){
+        const head=p.querySelector('.dr-head');
+        const row='<div class="dr-quick"><button type="button" data-act="qrefresh" title="Get the latest changes from other checkers (fast)">'+ico('refresh',17)+' Refresh</button><button type="button" class="full" data-act="fullreload" title="Read every unit again from Google Sheets">'+ico('refresh',17)+' Full reload</button></div>';
+        if(head)head.insertAdjacentHTML('afterend',row);else p.insertAdjacentHTML('afterbegin',row);
+        }
+        collapseSections(p);
+      };
+      $('menuPanel').addEventListener('click',e=>{
+        const b=e.target.closest('[data-act="refresh"],[data-act="qrefresh"],[data-act="fullreload"]');if(!b)return;
+        e.stopPropagation();closeDrawer();
+        if(b.dataset.act==='fullreload')fullReload();else quickRefresh();
+      },true);
+    })();
 </script>
 </body>
 </html>
