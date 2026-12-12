@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b2559">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%230b2559%22/%3E%3Cpath d=%22M52 238 L256 128 L460 238 Z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%2216%22 stroke-linejoin=%22round%22/%3E%3Crect x=%2284%22 y=%22246%22 width=%22344%22 height=%22158%22 fill=%22%233f74cf%22/%3E%3Crect x=%22156%22 y=%22284%22 width=%22200%22 height=%22120%22 rx=%226%22 fill=%22%230b2559%22/%3E%3Cg stroke=%22%237fb0ff%22 stroke-width=%2210%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M172 314 H340%22/%3E%3Cpath d=%22M172 344 H340%22/%3E%3Cpath d=%22M172 374 H340%22/%3E%3C/g%3E%3C/svg%3E">
-  <title>Motorlandia Inventory Control (v51)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22bgF%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231f56bd%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23071a40%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22rfF%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23ffffff%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23cfe0ff%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22wlF%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%234f87e6%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%232f62bd%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22url%28%23bgF%29%22/%3E%3Ccircle%20cx=%22256%22%20cy=%22256%22%20r=%22236%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-opacity=%22.08%22%20stroke-width=%223%22/%3E%3Cpath%20d=%22M60%20232%20L256%20108%20L452%20232%20Z%22%20fill=%22url%28%23rfF%29%22%20stroke=%22%23ffffff%22%20stroke-width=%2214%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M104%20222%20L256%20128%20L408%20222%22%20fill=%22none%22%20stroke=%22%23ffc83d%22%20stroke-width=%229%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Crect%20x=%2292%22%20y=%22240%22%20width=%22328%22%20height=%22176%22%20rx=%226%22%20fill=%22url%28%23wlF%29%22/%3E%3Crect%20x=%22150%22%20y=%22276%22%20width=%22212%22%20height=%22140%22%20rx=%228%22%20fill=%22%230a2257%22/%3E%3Cg%20stroke=%22%238dbbff%22%20stroke-width=%2211%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M170%20308%20H342%22/%3E%3Cpath%20d=%22M170%20340%20H342%22/%3E%3Cpath%20d=%22M170%20372%20H342%22/%3E%3C/g%3E%3Ccircle%20cx=%22388%22%20cy=%22388%22%20r=%2276%22%20fill=%22%2322c55e%22%20stroke=%22%23071a40%22%20stroke-width=%2216%22/%3E%3Cpath%20d=%22M352%20390%20L380%20418%20L428%20360%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%2224%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+  <title>Motorlandia Inventory Control (v54)</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
     :root{font-family:'DM Sans',Arial,sans-serif;color:#1c2940;background:#dde6f1;font-synthesis:none;text-rendering:optimizeLegibility;--blue:#285db8;--muted:#8995a8;--border:#e6ebf2}
@@ -367,7 +367,7 @@ tr.row-ok td{border-bottom:1px solid rgba(255,255,255,.35)}
 </head>
 <body>
   <section id="loginScreen" class="login-shell hidden">
-    <header class="login-top"><div class="brand-mark"><svg class="logo-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b2559"/><path d="M52 238 L256 128 L460 238 Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><rect x="84" y="246" width="344" height="158" fill="#3f74cf"/><rect x="156" y="284" width="200" height="120" rx="6" fill="#0b2559"/><g stroke="#7fb0ff" stroke-width="10" stroke-linecap="round"><path d="M172 314 H340"/><path d="M172 344 H340"/><path d="M172 374 H340"/></g></svg></div><div><div class="brand-name">MOTORLANDIA</div><div class="brand-sub">YEAR END INVENTORY</div></div></header>
+    <header class="login-top"><div class="brand-mark"><svg class="logo-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="bgL1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f56bd"/><stop offset="1" stop-color="#071a40"/></linearGradient><linearGradient id="rfL1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe0ff"/></linearGradient><linearGradient id="wlL1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f87e6"/><stop offset="1" stop-color="#2f62bd"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#bgL1)"/><circle cx="256" cy="256" r="236" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="3"/><path d="M60 232 L256 108 L452 232 Z" fill="url(#rfL1)" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/><path d="M104 222 L256 128 L408 222" fill="none" stroke="#ffc83d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="92" y="240" width="328" height="176" rx="6" fill="url(#wlL1)"/><rect x="150" y="276" width="212" height="140" rx="8" fill="#0a2257"/><g stroke="#8dbbff" stroke-width="11" stroke-linecap="round"><path d="M170 308 H342"/><path d="M170 340 H342"/><path d="M170 372 H342"/></g><circle cx="388" cy="388" r="76" fill="#22c55e" stroke="#071a40" stroke-width="16"/><path d="M352 390 L380 418 L428 360" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="brand-name">MOTORLANDIA</div><div class="brand-sub">YEAR END INVENTORY</div></div></header>
     <main class="login-content"><div class="eyebrow hidden">YEAR-END INVENTORY • 2025</div><h1>Who’s checking today?</h1><p class="login-intro hidden">Select your profile to open your inventory workspace. Your name will be attached to every inspection record.</p><div id="checkerGrid" class="checker-grid"></div></main>
     <footer class="login-footer">Motorlandia • Inventory &amp; Audit Monitoring</footer>
   </section>
@@ -375,13 +375,13 @@ tr.row-ok td{border-bottom:1px solid rgba(255,255,255,.35)}
   <div id="appShell" class="app-shell">
     
     <main class="main-panel"><div id="offlineBanner" class="offline-banner hidden"><span>Not connected</span><button id="retryBtn" type="button">Retry</button></div>
-      <header class="topbar"><button id="menuBtn" class="burger" aria-label="Open menu" aria-expanded="false">☰</button><span class="tb-logo"><svg class="logo-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b2559"/><path d="M52 238 L256 128 L460 238 Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><rect x="84" y="246" width="344" height="158" fill="#3f74cf"/><rect x="156" y="284" width="200" height="120" rx="6" fill="#0b2559"/><g stroke="#7fb0ff" stroke-width="10" stroke-linecap="round"><path d="M172 314 H340"/><path d="M172 344 H340"/><path d="M172 374 H340"/></g></svg></span><span id="menuLabel" class="hidden">Overview</span><div id="menuPanel" class="menu-panel hidden"><button class="menu-item" data-go="Overview">Overview</button><button class="menu-item" data-go="Checking">Motorcycle checking</button><button class="menu-item" data-go="Inspection Log">Inspection Log</button><button class="menu-item" data-conn="1">Connection settings</button></div><div class="topbar-title"><div class="crumb">Inventory Management <span>/</span> <span id="crumbTab">Overview</span></div><h2 id="pageTitle">Inventory Overview</h2></div><div class="top-actions"><span id="liveBadge" class="live-badge off"><i></i><span id="liveAgo">connecting…</span></span><label class="year-pill">YEAR END <select id="yearEnd"><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></label><button class="profile-pill" id="profileButton"><span id="topAvatar" class="mini-avatar"></span><span id="topName">CHECKER</span><span class="chevron">⌄</span></button><div id="profMenu" class="prof-menu hidden" role="menu"></div></div></header><nav class="tabbar" aria-label="Sections"><select id="mobileNav" class="mobile-nav hidden" aria-label="Section"><option value="Overview">Overview</option><option value="Checking">Motorcycle checking</option><option value="Inspection Log">Inspection Log</option></select><button class="nav-item active" data-tab="Overview"><span class="nav-icon">▦</span>Overview</button><button class="nav-item" data-tab="Inspection Log"><span class="nav-icon">☑</span>Inspection Log <span id="navCount" class="nav-count">0</span></button><button class="nav-item hidden" id="settingsNav"><span class="nav-icon">⚙</span>Connection Settings</button><div class="tabbar-status hidden"><div class="sidebar-bottom"><div class="connection-state"><span id="stateDot" class="state-dot"></span><span id="connectionLabel">Sheets not connected</span></div><div class="side-user"><span id="sideAvatar" class="mini-avatar"></span><span><b id="sideName">CHECKER</b><small>Inventory Checker</small></span><button class="icon-button" id="logoutButton" title="Log out">↪</button></div></div></div></nav>
+      <header class="topbar"><button id="menuBtn" class="burger" aria-label="Open menu" aria-expanded="false">☰</button><span class="tb-logo"><svg class="logo-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="bgL2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f56bd"/><stop offset="1" stop-color="#071a40"/></linearGradient><linearGradient id="rfL2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe0ff"/></linearGradient><linearGradient id="wlL2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f87e6"/><stop offset="1" stop-color="#2f62bd"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#bgL2)"/><circle cx="256" cy="256" r="236" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="3"/><path d="M60 232 L256 108 L452 232 Z" fill="url(#rfL2)" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/><path d="M104 222 L256 128 L408 222" fill="none" stroke="#ffc83d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="92" y="240" width="328" height="176" rx="6" fill="url(#wlL2)"/><rect x="150" y="276" width="212" height="140" rx="8" fill="#0a2257"/><g stroke="#8dbbff" stroke-width="11" stroke-linecap="round"><path d="M170 308 H342"/><path d="M170 340 H342"/><path d="M170 372 H342"/></g><circle cx="388" cy="388" r="76" fill="#22c55e" stroke="#071a40" stroke-width="16"/><path d="M352 390 L380 418 L428 360" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="menuLabel" class="hidden">Overview</span><div id="menuPanel" class="menu-panel hidden"><button class="menu-item" data-go="Overview">Overview</button><button class="menu-item" data-go="Checking">Motorcycle checking</button><button class="menu-item" data-go="Inspection Log">Inspection Log</button><button class="menu-item" data-conn="1">Connection settings</button></div><div class="topbar-title"><div class="crumb">Inventory Management <span>/</span> <span id="crumbTab">Overview</span></div><h2 id="pageTitle">Inventory Overview</h2></div><div class="top-actions"><span id="liveBadge" class="live-badge off"><i></i><span id="liveAgo">connecting…</span></span><label class="year-pill">YEAR END <select id="yearEnd"><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></label><button class="profile-pill" id="profileButton"><span id="topAvatar" class="mini-avatar"></span><span id="topName">CHECKER</span><span class="chevron">⌄</span></button><div id="profMenu" class="prof-menu hidden" role="menu"></div></div></header><nav class="tabbar" aria-label="Sections"><select id="mobileNav" class="mobile-nav hidden" aria-label="Section"><option value="Overview">Overview</option><option value="Checking">Motorcycle checking</option><option value="Inspection Log">Inspection Log</option></select><button class="nav-item active" data-tab="Overview"><span class="nav-icon">▦</span>Overview</button><button class="nav-item" data-tab="Inspection Log"><span class="nav-icon">☑</span>Inspection Log <span id="navCount" class="nav-count">0</span></button><button class="nav-item hidden" id="settingsNav"><span class="nav-icon">⚙</span>Connection Settings</button><div class="tabbar-status hidden"><div class="sidebar-bottom"><div class="connection-state"><span id="stateDot" class="state-dot"></span><span id="connectionLabel">Sheets not connected</span></div><div class="side-user"><span id="sideAvatar" class="mini-avatar"></span><span><b id="sideName">CHECKER</b><small>Inventory Checker</small></span><button class="icon-button" id="logoutButton" title="Log out">↪</button></div></div></div></nav>
       <div id="statStrip" class="stat-strip hidden"><div class="ss-row"><div class="ss"><span>Total</span><b id="ssTotal">0</b></div><div class="ss"><span>Checked</span><b><span id="ssChecked">0</span><small id="ssOf"> / 0</small></b></div></div><div class="ss-row"><div class="ss ok"><span>Matched</span><b id="ssOk">0</b></div><div class="ss left"><span>Left</span><b id="ssLeft">0</b></div></div></div>
+      <div id="tabSelects" class="tab-selects"><select id="selGroup" aria-label="Group"></select><select id="selTab" aria-label="Tab"></select><button id="selAdd" type="button" class="hidden" aria-label="Upload new data"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></div>
       <div id="topSearchBar" class="top-search hidden"><label class="top-search-box"><svg class="ic" viewBox="0 0 24 24" width="17" height="17"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="topSearch" placeholder="Search last 5 digits" inputmode="search" autocomplete="off"><button id="topClear" class="hidden" type="button" aria-label="Clear search"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></label><select id="topFilter" aria-label="Filter units"><option>All Units</option><option>Brand New</option><option>Repossessed</option><option>Not checked</option><option>Incomplete</option></select><div class="seg" role="group" aria-label="View"><button type="button" data-view="compact" title="Compact: unit, model, engine, frame, color"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg><span>Compact</span></button><button type="button" data-view="details" title="Details: full cards"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg><span>Details</span></button></div></div>
       <div id="startCard" class="start-card hidden"><div class="sc-ic">＋</div><h3>Start the new year</h3><p>Walang makikitang lumang data dito. I-upload muna ang bagong 2026 file. Ang 2024 at 2025 (kasama ang previous location) ay nananatiling ligtas sa Google Sheets at awtomatikong kokopyahin sa bagong tab.</p><div class="sc-btns"><button type="button" class="sc-btn" data-add="repo"><span>＋</span>Repo Units 2026</button><button type="button" class="sc-btn" data-add="bn"><span>＋</span>Brand New 2026</button><button type="button" class="sc-btn" data-add="brand"><span>＋</span>Motor Brands 2026</button><button type="button" class="sc-btn" data-add="bnchina"><span>＋</span>BN China 2026</button><button type="button" class="sc-btn" data-add="other"><span>＋</span>Others 2026</button></div><button type="button" id="startShowOld" class="sc-link">Show old data (2024–2025)</button></div>
       <div id="tabStrip" class="tab-strip" aria-label="Sheet groups"></div>
       <div id="subTabStrip" class="sub-strip" aria-label="Tabs in this group"></div>
-      <div id="tabSelects" class="tab-selects"><select id="selGroup" aria-label="Group"></select><select id="selTab" aria-label="Tab"></select><button id="selAdd" type="button" class="hidden" aria-label="Upload new data"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></div>
       <section id="overviewPage"><div class="welcome-row" id="welcomeRow"><div><h3 id="welcomeText">Good day!</h3><p id="yearSubtitle">Here’s the current year-end inventory checking summary.</p></div><div style="display:flex;gap:9px"><button class="outline-button" id="refreshButton">↻ &nbsp; Refresh</button><button class="primary-button" id="startChecking">☑ &nbsp; Start checking</button></div></div>
         <div class="metric-grid" id="metricGrid"><div class="metric-card"><div class="metric-top"><span>Total units</span><span class="metric-icon navy">🏍</span></div><strong id="totalCount">0</strong><small id="totalNote">Not connected to Google Sheets</small></div><div class="metric-card"><div class="metric-top"><span>Brand new</span><span class="metric-icon blue">🏍</span></div><strong id="newCount">0</strong><small>New motorcycle records</small></div><div class="metric-card"><div class="metric-top"><span>Repossessed</span><span class="metric-icon amber">↕</span></div><strong id="repoCount">0</strong><small>Repo motorcycle records</small></div><div class="metric-card"><div class="metric-top"><span>Checked</span><span class="metric-icon green"><svg class="ic" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span></div><strong><span id="checkedCount">0</span><small id="checkedOf" class="of-total"> / 0</small></strong><div class="progress-track"><span id="progressFill" style="width:0%"></span></div><small id="checkedPercent">0% checked</small></div></div>
         <div class="live-grid" id="livePanel"><section class="live-card"><h3>Checker progress</h3><div id="checkerBars"></div></section><section class="live-card"><h3>Live activity</h3><div id="feedList"></div></section></div>
@@ -431,7 +431,7 @@ tr.row-ok td{border-bottom:1px solid rgba(255,255,255,.35)}
    ===================================================================== */
 const CONFIG=(function(){
   const base={
-    version:'v51', brand:'MOTORLANDIA',
+    version:'v54', brand:'MOTORLANDIA',
     scriptUrl:'https://script.google.com/macros/s/AKfycbz2IolmcHoTvbaKhg2arx_mnT5_w8x-xtpWeNx3T6zWk9wUm9c2XSwLoDbfWKTK_ifxzw/exec',
     scriptToken:'',                 // must match SECRET_TOKEN in Code.gs
     pageSize:100,                   // rows shown before "show more"
@@ -1665,6 +1665,97 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
         }catch(err){showToast('Could not make the Excel file: '+(err&&err.message||err))}
         finally{btn.disabled=false;btn.textContent=old}
       };
+    })();
+
+    /* ---------- v52: title "YEAR END INVENTORY <year>", smaller group/tab cards above search, search bar with hideable options ---------- */
+    (function(){
+      const css=document.createElement('style');
+      css.textContent=`
+      #pageTitle .yt-a{font-weight:800;letter-spacing:.03em}
+      #pageTitle .yt-b{font-weight:900;color:#ffd75e;margin-left:.35em}
+      /* group + tab cards: smaller, sit above the search bar */
+      #tabSelects{gap:5px!important;padding:2px 0 6px!important}
+      #tabSelects .pk-trg{min-height:30px!important;padding:2px 9px!important;border-radius:10px!important;gap:4px!important}
+      #tabSelects .pk-trg b{font-size:11.5px!important;line-height:1.1!important}
+      #tabSelects .pk-trg small{font-size:9.5px!important;line-height:1.15!important;margin-top:1px!important}
+      #tabSelects .pk-trg .pk-bar{height:2px!important;margin-top:2px!important}
+      #tabSelects .pk-trg .pk-chev{font-size:11px!important}
+      #tabSelects #selAdd{width:30px!important;height:30px!important;min-height:0!important;border-radius:10px!important;align-self:center!important}
+      /* search bar: only the search box, options hide behind the sliders button */
+      .top-search{flex-wrap:wrap!important}
+      .top-search .top-search-box{flex:1 1 0!important;min-width:0!important}
+      #topOpts{flex:none;position:relative;width:40px;height:40px;display:grid;place-items:center;border:1px solid #d8e0ee;border-radius:12px;background:#fff;color:#1c2940;cursor:pointer;padding:0}
+      #topOpts svg{width:18px;height:18px}
+      #topOpts.on{background:#285db8;border-color:#285db8;color:#fff}
+      #topOpts .dot{display:none;position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#f59e0b;border:2px solid #fff}
+      #topOpts.act .dot{display:block}
+      .top-search.opts-closed #topFilter,.top-search.opts-closed .seg{display:none!important}
+      .top-search:not(.opts-closed) .top-search-box{flex:1 1 calc(100% - 52px)!important}
+      .top-search:not(.opts-closed) #topFilter{flex:1 1 40%;max-width:none!important;order:5}
+      .top-search:not(.opts-closed) .seg{flex:none;order:6}
+      @media(max-width:720px){
+        #pageTitle .yt-a{display:block;font-size:9px;letter-spacing:.05em;line-height:1.1;opacity:.9}
+        #pageTitle .yt-b{display:block;margin:2px 0 0;font-size:20px;line-height:1}
+        .topbar .topbar-title h2#pageTitle{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+      }`;
+      document.head.appendChild(css);
+
+      /* 1) title */
+      const t=$('pageTitle');let busy=false,last='';
+      function setTitle(){
+        const y=($('yearEnd')&&$('yearEnd').value)||new Date().getFullYear();
+        if(busy)return;
+        if(t.dataset.yt===String(y)&&t.querySelector('.yt-a'))return;
+        busy=true;t.dataset.yt=String(y);
+        t.innerHTML='<span class="yt-a">YEAR END INVENTORY</span><span class="yt-b">'+y+'</span>';
+        t.title='Year End Inventory '+y;busy=false;
+      }
+      new MutationObserver(()=>setTitle()).observe(t,{childList:true,characterData:true,subtree:true});
+      $('yearEnd').addEventListener('change',setTitle);
+      setInterval(setTitle,1500);setTitle();
+
+      /* 2) search bar = search only (filter + view live in the burger menu, see v53) */
+      $('topSearchBar').classList.add('opts-closed');
+    })();
+
+    /* ---------- v53: Filter / View options inside the burger menu ---------- */
+    (function(){
+      const css=document.createElement('style');
+      css.textContent=`
+      #topOpts{display:none!important}
+      .top-search #topFilter,.top-search .seg{display:none!important}
+      .dr-chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 16px 10px}
+      .dr-chip{border:1px solid #d5deec;background:#fff;color:#1c2940;border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+      .dr-chip.on{background:#285db8;border-color:#285db8;color:#fff}
+      /* Checking page: no empty space between the search bar and the first unit card */
+      body.on-checking .content-grid{margin-top:0!important}
+      body.on-checking #topSearchBar{margin-bottom:0!important}`;
+      document.head.appendChild(css);
+
+      const _st=showTab;
+      showTab=function(){const r=_st.apply(this,arguments);document.body.classList.toggle('on-checking',currentTab==='Checking');return r};
+      document.body.classList.toggle('on-checking',currentTab==='Checking');
+      const FLT=['All Units','Brand New','Repossessed','Not checked','Incomplete'];
+      const _rd=renderDrawer;
+      renderDrawer=function(){
+        _rd.apply(this,arguments);
+        const p=$('menuPanel');
+        if($('topSearchBar').classList.contains('hidden')||p.querySelector('[data-flt]'))return;
+        const sec=[...p.querySelectorAll('.dr-sec')].find(x=>x.textContent.trim()==='ACTIONS');if(!sec)return;
+        const cur=$('topFilter').value,view=document.body.classList.contains('view-compact')?'compact':'details';
+        const chip=(attr,v,t,on)=>`<button type="button" class="dr-chip${on?' on':''}" ${attr}="${v}">${t}</button>`;
+        sec.insertAdjacentHTML('beforebegin',
+          '<div class="dr-sec">FILTER UNITS</div><div class="dr-chips">'+FLT.map(f=>chip('data-flt',f,f,f===cur)).join('')+'</div>'+
+          '<div class="dr-sec">VIEW</div><div class="dr-chips">'+chip('data-vw','compact','Compact',view==='compact')+chip('data-vw','details','Details',view==='details')+'</div>');
+      };
+      $('menuPanel').addEventListener('click',e=>{
+        const f=e.target.closest('[data-flt]'),v=e.target.closest('[data-vw]');
+        if(!f&&!v)return;
+        e.stopPropagation();
+        if(f){const sel=$('topFilter');sel.value=f.dataset.flt;sel.dispatchEvent(new Event('change',{bubbles:true}))}
+        else{const b=document.querySelector('.top-search .seg [data-view="'+v.dataset.vw+'"]');if(b)b.click()}
+        closeDrawer();
+      },true);
     })();
 </script>
 </body>
