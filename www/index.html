@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#0b2559">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22bgF%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231f56bd%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23071a40%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22rfF%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23ffffff%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23cfe0ff%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22wlF%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%234f87e6%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%232f62bd%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22url%28%23bgF%29%22/%3E%3Ccircle%20cx=%22256%22%20cy=%22256%22%20r=%22236%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-opacity=%22.08%22%20stroke-width=%223%22/%3E%3Cpath%20d=%22M60%20232%20L256%20108%20L452%20232%20Z%22%20fill=%22url%28%23rfF%29%22%20stroke=%22%23ffffff%22%20stroke-width=%2214%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M104%20222%20L256%20128%20L408%20222%22%20fill=%22none%22%20stroke=%22%23ffc83d%22%20stroke-width=%229%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Crect%20x=%2292%22%20y=%22240%22%20width=%22328%22%20height=%22176%22%20rx=%226%22%20fill=%22url%28%23wlF%29%22/%3E%3Crect%20x=%22150%22%20y=%22276%22%20width=%22212%22%20height=%22140%22%20rx=%228%22%20fill=%22%230a2257%22/%3E%3Cg%20stroke=%22%238dbbff%22%20stroke-width=%2211%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M170%20308%20H342%22/%3E%3Cpath%20d=%22M170%20340%20H342%22/%3E%3Cpath%20d=%22M170%20372%20H342%22/%3E%3C/g%3E%3Ccircle%20cx=%22388%22%20cy=%22388%22%20r=%2276%22%20fill=%22%2322c55e%22%20stroke=%22%23071a40%22%20stroke-width=%2216%22/%3E%3Cpath%20d=%22M352%20390%20L380%20418%20L428%20360%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%2224%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E">
   <title>Motorlandia Inventory Control (v54)</title>
@@ -363,6 +365,130 @@ tr.row-ok td{border-bottom:1px solid rgba(255,255,255,.35)}
       .topbar .tb-logo{display:none!important}
       .topbar .burger{width:34px!important;height:34px!important;min-width:34px!important}
     }
+
+/* =====================================================================
+   ANDROID FIT LAYER (v54-android): fits every Android phone width
+   (320px small phones up to 480px big phones, plus landscape/foldables).
+   Kept as the LAST block so it safely wins over earlier rules.
+   ===================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:70px}
+html,body{max-width:100%;overflow-x:hidden}
+body{min-width:0!important;touch-action:manipulation;overscroll-behavior-x:none;-webkit-font-smoothing:antialiased}
+img,svg,video,canvas{max-width:100%}
+button,select,input,textarea{touch-action:manipulation}
+input,select,textarea{max-width:100%;min-width:0}
+.app-shell,.login-shell{min-height:100vh;min-height:100dvh}
+.table-wrap,.tab-strip,.sub-strip,.scope-tabs{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+:focus-visible{outline:2px solid #285db8;outline-offset:2px}
+
+/* ---------- Phones (all Android sizes up to 720px) ---------- */
+@media(max-width:720px){
+  :root{--gut:10px}
+  /* One even side gutter for every block, notch/cutout safe */
+  .main-panel{padding-left:env(safe-area-inset-left,0px)!important;padding-right:env(safe-area-inset-right,0px)!important;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+  .offline-banner{padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px));font-size:13px;line-height:1.3}
+  .offline-banner button{min-height:40px;min-width:64px}
+  .topbar{margin:6px 8px 10px!important;padding:8px 10px!important;border-radius:18px!important;gap:6px!important;flex-wrap:nowrap!important}
+  .topbar .topbar-title h2{overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
+  .stat-strip,.tab-selects,.top-search,.start-card,.tab-strip,.sub-strip,.welcome-row,.metric-grid,.scope-bar,.live-grid,.panel,.main-footer{margin-left:var(--gut)!important;margin-right:var(--gut)!important;width:auto!important;max-width:calc(100% - (var(--gut) * 2))}
+  .main-footer{padding:18px 2px;flex-wrap:wrap;font-size:12px}
+  .panel{padding:14px}
+  .content-grid{gap:12px}
+  .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+  .metric-card{padding:13px}
+  .metric-card>strong{font-size:24px}
+  .live-grid{grid-template-columns:1fr!important}
+  .welcome-row{flex-wrap:wrap;padding:18px 0 14px}
+  .welcome-row h3{overflow-wrap:anywhere}
+
+  /* Tap targets: Android guideline is 44-48dp */
+  .topbar .burger,.topbar #menuBtn{min-width:42px!important;min-height:42px!important;width:42px!important;height:42px!important;flex:none}
+  .topbar #profileButton{min-width:42px!important;min-height:42px!important;width:42px!important;height:42px!important;padding:0!important;justify-content:center}
+  .topbar .year-pill{height:42px!important}
+  #yearEnd,.year-pill select{min-height:40px;font-size:16px}
+  #yearAdd,.year-pill button{min-width:36px;min-height:40px}
+  html body #tabSelects .pk-trg,html body #tabSelects select{min-height:44px!important}
+  html body #tabSelects #selAdd{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;align-self:center!important}
+  html body #yearAdd{min-width:40px!important;min-height:40px!important}
+  html body .kbt{min-width:40px!important;min-height:40px!important}
+  .sub-pill,.sheet-chip{min-height:40px}
+  .nav-item{min-height:50px}
+  .icon-button{min-width:44px;min-height:44px}
+  .toast{left:var(--gut)!important;right:var(--gut)!important;width:auto!important;max-width:none!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;transform:none!important}
+  #dismissToast{min-width:40px;min-height:40px}
+
+  /* Stop iOS/Android auto-zoom + give inputs a comfortable size */
+  input,select,textarea,.search-box input,.top-search input,.settings-input{font-size:16px!important}
+  .top-search-box,.search-box{min-height:50px}
+
+  /* Long text never pushes the layout wider than the screen */
+  .bike-cell b,.engine-text,.checker-name,td,.sub-cell,.panel-heading h3,.panel-heading p{overflow-wrap:anywhere;word-break:break-word;min-width:0}
+  .remark-cell{max-width:none}
+  .stat-strip{overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
+  .stat-strip::-webkit-scrollbar,.tab-strip::-webkit-scrollbar,.sub-strip::-webkit-scrollbar{display:none}
+  .tab-strip,.sub-strip{overflow-x:auto;scrollbar-width:none}
+
+  /* Bottom navigation: respects the Android gesture bar / 3-button bar */
+  .sidebar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;padding-left:max(6px,env(safe-area-inset-left,0px))!important;padding-right:max(6px,env(safe-area-inset-right,0px))!important}
+
+  /* Pop-ups: full width sheet that scrolls inside, never taller than the screen */
+  .modal-backdrop{padding:0!important;align-items:flex-end!important;justify-content:center}
+  .modal,.rep-modal,.settings-modal{width:100%!important;max-width:100%!important;max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:22px 22px 0 0!important;margin:0!important;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .modal .rep-actions,.modal .modal-actions{flex-wrap:wrap}
+  .modal .rep-actions>button,.modal .modal-actions>button{flex:1 1 140px;min-height:46px}
+  .modal-heading{gap:10px}
+  .modal-heading .icon-button,.modal-heading>button{min-width:44px;min-height:44px}
+  .modal select,.modal input[type=text],.modal input[type=number],.modal textarea{width:100%}
+  .login-top{padding:0 14px;height:70px}
+  .login-content{width:calc(100% - 28px);margin:28px auto 30px}
+  .checker-grid{grid-template-columns:1fr!important}
+  .checker-card{padding:14px}
+}
+
+/* ---------- Narrow phones (under 400px): give the title room, align cards with search bar ---------- */
+@media(max-width:399px){
+  .topbar .tb-logo{display:none!important}
+  .topbar .topbar-title h2{font-size:14px!important}
+}
+@media(max-width:720px){
+  html body .inventory-panel,html body .full-table{padding-left:0!important;padding-right:0!important;padding-top:6px!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+  .inventory-panel .table-wrap,.full-table .table-wrap{overflow:visible}
+}
+
+/* ---------- Very small phones (320-359px) ---------- */
+@media(max-width:359px){
+  :root{--gut:8px}
+  .topbar{margin:6px 6px 8px!important;padding:8px!important;gap:5px!important}
+  .topbar .burger,.topbar #menuBtn{width:40px!important;min-width:40px!important}
+  .topbar .tb-logo{display:none!important}
+  .topbar .topbar-title>div{letter-spacing:.2px!important}
+  .topbar .live-badge{display:none!important}
+  .metric-grid{grid-template-columns:1fr!important}
+  .nav-item{font-size:10px}
+  .modal-heading h3{font-size:17px}
+}
+
+/* ---------- Big phones / foldables / small tablets (600-720px) ---------- */
+@media(min-width:480px) and (max-width:720px){
+  .modal,.rep-modal,.settings-modal{max-width:560px!important;margin:0 auto!important}
+  .metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+
+/* ---------- Landscape phones (short screens) ---------- */
+@media(max-height:480px) and (orientation:landscape){
+  .modal,.rep-modal,.settings-modal{max-height:calc(100vh - 8px);max-height:calc(100dvh - 8px)}
+  .topbar{padding-top:8px!important;padding-bottom:8px!important}
+  .login-content{margin-top:14px}
+}
+
+/* Touch screens wider than 720px (landscape phones, foldables, tablets): bigger tap targets */
+@media(pointer:coarse) and (min-width:721px){
+  html body .offline-banner button,html body #yearEnd,html body #yearAdd,html body .kbt,html body .sub-pill,html body .sheet-chip,html body .nav-item,html body .icon-button{min-height:40px;min-width:40px}
+  html body .main-panel{padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+}
+
+/* Respect users who turn animations off in Android settings */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
