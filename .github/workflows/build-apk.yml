@@ -14,6 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Use the newest index.html (works if you upload it to the main folder OR to www)
+        run: |
+          a=$(git log -1 --format=%ct -- index.html 2>/dev/null || echo 0)
+          b=$(git log -1 --format=%ct -- www/index.html 2>/dev/null || echo 0)
+          echo "root index.html commit time: $a / www/index.html commit time: $b"
+          if [ "${a:-0}" -gt "${b:-0}" ]; then cp index.html www/index.html; echo "Using the main-folder index.html"; else echo "Using www/index.html"; fi
+          grep -c 'id="stickyHead"' www/index.html || true
 
       - uses: actions/setup-node@v4
         with:
