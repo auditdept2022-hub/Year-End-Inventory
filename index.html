@@ -491,7 +491,8 @@ input,select,textarea{max-width:100%;min-width:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 /* v53: header (title bar, totals, group/tab cards, search) stays on top while scrolling, nothing overlaps */
-html,body{overflow-x:clip!important}
+html{overflow-x:hidden!important}
+html body{overflow:visible!important}
 html body #stickyHead{position:-webkit-sticky;position:sticky;top:0;z-index:35;background:#eef1f8;padding-top:env(safe-area-inset-top,0px);padding-bottom:6px;box-shadow:0 8px 14px -10px rgba(15,25,45,.45)}
 html body #stickyHead .offline-banner{position:static}
 html body #stickyHead .top-search{position:relative;top:auto;z-index:auto;margin-bottom:0!important}
@@ -499,7 +500,9 @@ html body #stickyHead .topbar{margin-top:6px!important;margin-bottom:6px!importa
 html body #stickyHead .stat-strip{margin-bottom:5px!important}
 body:has(#menuScrim) #stickyHead{z-index:58}
 body:has(#menuScrim) #stickyHead::after{content:"";position:absolute;inset:0;background:#1c294055;pointer-events:none;z-index:5}
-@media(max-height:520px){html body #stickyHead{position:static;box-shadow:none}}
+@media(max-height:520px) and (min-width:600px){html body #stickyHead{position:static!important;box-shadow:none}}
+/* phones: pinned to the screen itself, works in every Android WebView */
+@media(max-width:720px){html body #stickyHead{position:fixed;left:0;right:0;top:0;width:auto;max-width:100%;box-sizing:border-box}}
 
 /* v54: inspection pop-up - tighter spacing, same content */
 html body #inspectionModal .modal{padding:14px 14px calc(10px + env(safe-area-inset-bottom,0px))!important}
@@ -2127,6 +2130,18 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
         e.stopPropagation();closeDrawer();
         if(b.dataset.act==='fullreload')fullReload();else quickRefresh();
       },true);
+    })();
+
+    /* v56: phones - pinned header + spacer (same height as the header, updates when the header changes) */
+    (function(){
+      const h=document.getElementById('stickyHead');if(!h||!h.parentNode)return;
+      const sp=document.createElement('div');sp.id='stickyHeadSpacer';sp.style.cssText='flex:none;height:0;pointer-events:none';
+      h.parentNode.insertBefore(sp,h);
+      const upd=()=>{try{sp.style.height=(getComputedStyle(h).position==='fixed'?h.offsetHeight:0)+'px'}catch(e){}};
+      if(window.ResizeObserver)new ResizeObserver(upd).observe(h);
+      window.addEventListener('resize',upd);window.addEventListener('orientationchange',upd);
+      new MutationObserver(upd).observe(h,{attributes:true,childList:true,subtree:true,attributeFilter:['class','style']});
+      upd();setTimeout(upd,400);setTimeout(upd,1500);
     })();
 </script>
 </body>
