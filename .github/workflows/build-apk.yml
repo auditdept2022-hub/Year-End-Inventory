@@ -82,6 +82,39 @@ jobs:
           PY
           grep -n "versionCode\|versionName\|MOTORLANDIA_SIGNING\|storeFile" android/app/build.gradle
 
+      - name: Use Google's Maven Central mirror (Maven Central blocks GitHub runners with 429)
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/mirror.gradle <<'GRADLE'
+          def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          def fix = { repo ->
+            if (repo instanceof MavenArtifactRepository) {
+              def u = repo.url.toString()
+              if (u.startsWith('https://repo.maven.apache.org/maven2') || u.startsWith('https://repo1.maven.org/maven2')) {
+                repo.url = MIRROR
+              }
+            }
+          }
+          allprojects {
+            buildscript.repositories.all(fix)
+            repositories.all(fix)
+          }
+          beforeSettings { settings ->
+            settings.pluginManagement.repositories.all(fix)
+            settings.buildscript.repositories.all(fix)
+          }
+          GRADLE
+          cat ~/.gradle/init.d/mirror.gradle
+
+      - name: Keep downloaded Gradle files for the next build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package.json') }}
+          restore-keys: gradle-${{ runner.os }}-
+
       - name: Build debug APK
         working-directory: android
         run: |
