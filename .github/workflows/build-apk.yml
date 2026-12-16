@@ -86,7 +86,13 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          for i in 1 2 3 4; do
+            echo "Build attempt $i of 4"
+            if ./gradlew assembleDebug --no-daemon; then exit 0; fi
+            echo "Build failed (often a temporary 429 Too Many Requests from the download server). Waiting before retry..."
+            sleep $((i * 45))
+          done
+          exit 1
 
       - name: Rename APK and show its signing key (must always be the same fingerprint)
         run: |
