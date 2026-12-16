@@ -715,7 +715,7 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
     function renderStats(){try{updStrip()}catch(e){}const s=stats();$('totalCount').textContent=s.total;$('totalNote').textContent=liveMode?'Loaded from Google Sheets':'Not connected to Google Sheets';$('newCount').textContent=s.brandNew;$('repoCount').textContent=s.repo;$('checkedCount').textContent=s.checked;$('checkedOf').textContent=` / ${s.total}`;$('checkedPercent').textContent=`${Math.round(s.checked/Math.max(s.total,1)*100)}% checked${s.issues?' · '+s.issues+' incomplete':''}`;$('progressFill').style.width=`${s.checked/Math.max(s.total,1)*100}%`;$('navCount').textContent=s.checked}
     function locOptions(current){const set=new Set(units.flatMap(x=>[x.location,x.locationPrev]).filter(Boolean));if(current)set.add(current);const list=[...set].sort();return '<option value="">Select location</option>'+list.map(l=>`<option value="${escapeHtml(l)}"${l===current?' selected':''}>${escapeHtml(l)}</option>`).join('')}
     function locText(u){return [u.branch,u.location].filter(Boolean).join(' / ')||'—'}
-    function matchesFilter(u,f){if(!f||f==='All Units')return true;if(f==='Brand New'||f==='Repossessed')return u.inventory===f;if(f==='Not checked')return !u.checked;if(f==='Incomplete')return u.checked&&isIssue(u);return true}
+    function matchesFilter(u,f){if(!f||f==='All Units')return true;if(f==='Brand New'||f==='Repossessed')return u.inventory===f;if(f==='Not checked')return !u.checked;if(f==='Checked')return !!u.checked;if(f==='Matched')return u.checked&&!isIssue(u);if(f==='Incomplete')return u.checked&&isIssue(u);return true}
     function filteredUnits(search,filter,brand){const q=search.trim().toLowerCase();return scoped().filter(u=>matchesFilter(u,filter)&&(!brand||brand==='All Brands'||u.brand===brand)&&matchSearch(u,q))}
     function matchSearch(u,q){if(!q)return true;const clean=x=>String(x||'').replace(/[^a-z0-9]/gi,'').toLowerCase(),qq=clean(q);const ends=!!qq&&[u.engine,u.chassis].some(v=>clean(v).endsWith(qq)||(qq.length>=3&&clean(v).includes(qq)));if(ends)return true;return [u.brand,u.model,u.branch,u.location,u.checker,u.remarks,u.color].join(' ').toLowerCase().includes(q)}
     function fillBrands(){const sel=$('brandTable');if(!sel)return;const cur=sel.value;const list=[...new Set(scoped().map(u=>u.brand).filter(Boolean))].sort();sel.innerHTML='<option>All Brands</option>'+list.map(b=>`<option>${escapeHtml(b)}</option>`).join('');if(list.includes(cur))sel.value=cur}
@@ -1915,7 +1915,7 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
       const _st=showTab;
       showTab=function(){const r=_st.apply(this,arguments);document.body.classList.toggle('on-checking',currentTab==='Checking');return r};
       document.body.classList.toggle('on-checking',currentTab==='Checking');
-      const FLT=['All Units','Brand New','Repossessed','Not checked','Incomplete'];
+      const FLT=['All Units','Brand New','Repossessed','Not checked','Checked','Matched','Incomplete'];
       const _rd=renderDrawer;
       renderDrawer=function(){
         _rd.apply(this,arguments);
@@ -1936,6 +1936,30 @@ function icw(n){var t=TONES[n].split('|');return '<span class="dr-ic" style="col
         else{const b=document.querySelector('.top-search .seg [data-view="'+v.dataset.vw+'"]');if(b)b.click()}
         closeDrawer();
       },true);
+    })();
+
+    /* ---------- tap Total / Checked / Matched / Left to filter the list ---------- */
+    (function(){
+      const css=document.createElement('style');
+      css.textContent=`#statStrip .ss{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+      #statStrip .ss:hover{border-color:#9db6e3}
+      #statStrip .ss:focus-visible{outline:2px solid #285db8;outline-offset:1px}
+      #statStrip .ss.on{background:#285db8;border-color:#285db8;color:#fff}
+      #statStrip .ss.on b,#statStrip .ss.on small{color:#fff}`;
+      document.head.appendChild(css);
+      const sels=['topFilter','filterOverview','filterTable'].map($);
+      sels.forEach(s=>['Checked','Matched'].forEach(v=>{if(![...s.options].some(o=>o.value===v))s.add(new Option(v,v))}));
+      const boxes=[['ssTotal','All Units'],['ssChecked','Checked'],['ssOk','Matched'],['ssLeft','Not checked']].map(([id,f])=>{
+        const el=$(id).closest('.ss');el.dataset.f=f;el.setAttribute('role','button');el.tabIndex=0;return el});
+      const mark=()=>boxes.forEach(b=>{const on=$('filterTable').value===b.dataset.f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+      function pick(b){
+        const sel=$('topFilter');
+        sel.value=$('filterTable').value===b.dataset.f?'All Units':b.dataset.f;
+        sel.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+      boxes.forEach(b=>{b.onclick=()=>pick(b);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(b)}}});
+      const _rt=renderTables;renderTables=function(){_rt.apply(this,arguments);mark()};
+      mark();
     })();
 
     /* ---------- v49: EDIT / UNDO a check-in (fix a wrong inspection) ---------- */
